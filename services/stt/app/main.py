@@ -32,6 +32,7 @@ async def handle_chunk(event: AudioChunk):  # type: ignore[override]
         t = await provider.transcribe(event.audio_b64, event.mime_type, event.language_hint, event.text_override)
     out = TextTranscribed(
         session_id=event.session_id,
+        origin_id=event.origin_id,
         text=t.text,
         language=t.language,  # type: ignore[arg-type]
         confidence=t.confidence,
@@ -41,7 +42,9 @@ async def handle_chunk(event: AudioChunk):  # type: ignore[override]
     )
     await svc.bus.publish(Subjects.TEXT_TRANSCRIBED, out)
     svc.track(Subjects.AUDIO_CHUNK)
-    svc.log.info("[%s] %s → %r (%s)", event.session_id[:8], t.provider, t.text, t.language)
+    # privacidad (docs/operacion.md §9): en INFO solo metadatos; la transcripción, únicamente en DEBUG
+    svc.log.info("[%s] %s → %d caracteres (%s)", event.session_id[:8], t.provider, len(t.text), t.language)
+    svc.log.debug("[%s] texto: %r", event.session_id[:8], t.text)
 
 
 @app.get("/provider", tags=["stt"])

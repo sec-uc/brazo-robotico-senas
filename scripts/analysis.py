@@ -30,7 +30,7 @@ import statistics as st
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import mannwhitneyu, wilcoxon
+from scipy.stats import mannwhitneyu, rankdata, wilcoxon
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
@@ -69,7 +69,9 @@ def boot_ci(stat, *samples, level=0.95, paired=False) -> list[float]:
 def r_rb_paired(d) -> float:
     """r biserial de rangos para muestras pareadas: (T+ − T−) / (T+ + T−), sin ceros."""
     d = np.asarray(d); d = d[d != 0]
-    ranks = np.argsort(np.argsort(np.abs(d))) + 1.0
+    if d.size == 0:  # sin diferencias no nulas no hay dirección: efecto cero (evita 0/0 en el bootstrap)
+        return 0.0
+    ranks = rankdata(np.abs(d))  # rangos medios en los empates, como Wilcoxon
     return float((ranks[d > 0].sum() - ranks[d < 0].sum()) / ranks.sum())
 
 

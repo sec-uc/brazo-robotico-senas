@@ -61,6 +61,7 @@ async def capture_audio(
     is_final: bool = Form(True),
     options: str = Form("{}", description="JSON con preferencias: {\"fingerspell\": true, \"dry_run\": false}"),
 ):
+    opts = _parse_options(options)  # antes de leer y convertir el audio
     raw = await file.read()
     if len(raw) > MAX_BYTES:
         raise HTTPException(413, "audio demasiado grande")
@@ -76,8 +77,9 @@ async def capture_audio(
         language_hint=language_hint,
         is_final=is_final,
         trace={"captured": now_ms()},
-        options=_parse_options(options),
+        options=opts,
     )
+    event.origin_id = event.event_id  # el ingreso de origen viaja hasta el plan (descarte de duplicados)
     await svc.bus.publish(Subjects.AUDIO_CHUNK, event)
     svc.track(Subjects.AUDIO_CHUNK)
     return {"session_id": session_id, "event_id": event.event_id, "bytes": len(data), "mime": mime}
@@ -89,10 +91,22 @@ def _parse_options(raw: str | dict | None) -> dict:
         return {}
     if isinstance(raw, dict):
         return raw
-    try:
-        return json.loads(raw) or {}
-    except json.JSONDecodeError as exc:
-        raise HTTPException(422, f"options no es JSON válido: {exc}") from exc
+    else:
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise HTTPException(422, f"options no es JSON válido: {exc}") from exc
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise HTTPException(422, "options debe ser un objeto JSON")
+    for key in KNOWN_OPTIONS & raw.keys():
+        if not isinstance(raw[key], bool):
+            raise HTTPException(422, f"options.{key} debe ser booleano")
+    return raw
+
+
+KNOWN_OPTIONS = {"fingerspell", "dry_run"}
 
 
 class TextInput(BaseModel):
@@ -100,7 +114,7 @@ class TextInput(BaseModel):
     # tipado: un valor fuera de es|qu|auto es 422 (antes reventaba como 500 al crear el evento)
     language_hint: Literal["es", "qu", "auto"] = "es"
     session_id: str | None = None
-    options: dict = {}
+    options: dict | None = None
 
 
 @app.post("/sessions/{session_id}/text", tags=["capture"])
@@ -119,8 +133,9 @@ async def capture_text(session_id: str, body: TextInput):
         provider="text",
         # misma traza que con voz: captura y transcripción coinciden (no hubo reconocimiento)
         trace={"captured": t, "transcribed": t},
-        options=body.options or {},
+        options=_parse_options(body.options),
     )
+    event.origin_id = event.event_id
     await svc.bus.publish(Subjects.TEXT_TRANSCRIBED, event)
     svc.track(Subjects.TEXT_TRANSCRIBED)
     return {"session_id": event.session_id, "event_id": event.event_id}

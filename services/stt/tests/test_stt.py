@@ -119,3 +119,13 @@ def test_kichwa_provider_uses_legacy_spanish_path_for_spanish():
     t = asyncio.run(k.transcribe("", "audio/wav", "es", None))
     assert calls == ["load", "features", "spanish"]
     assert (t.text, t.language, t.confidence, t.provider) == ("Hola.", "es", 1.0, "kichwa")
+
+
+def test_transcript_not_logged_at_info(stt, caplog):
+    """F12: en INFO solo metadatos; la transcripción no aparece (docs/operacion.md §9)."""
+    import logging
+    m, _ = stt
+    with caplog.at_level(logging.INFO):
+        asyncio.run(m.handle_chunk(AudioChunk(session_id="s", audio_b64="", mime_type="text/plain",
+                                              text_override="MARCADOR_PRIVADO")))
+    assert "MARCADOR_PRIVADO" not in caplog.text

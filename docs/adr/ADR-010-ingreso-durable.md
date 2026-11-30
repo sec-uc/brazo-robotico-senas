@@ -6,7 +6,7 @@ Estado: Aceptado · Fecha: 2026-10-28
 En NATS básico, un mensaje sin suscriptor se descarta: el audio enviado mientras el servicio de reconocimiento estaba caído se perdía (QA-06), aunque el usuario ya hubiera hablado.
 
 ## Decisión
-Los asuntos listados en `BUS_DURABLE_SUBJECTS` (en el despliegue, `voice.audio.chunk`) se publican en un stream JetStream de cola de trabajo con antigüedad máxima `BUS_DURABLE_MAX_AGE_S` (30 s). El servicio de reconocimiento lo consume con un consumidor durable compartido por sus réplicas, confirma cada mensaje al terminar de procesarlo y limita los mensajes sin confirmar a `BUS_MAX_INFLIGHT`. El resto de los asuntos sigue en NATS básico, sin persistencia.
+Los asuntos listados en `BUS_DURABLE_SUBJECTS` (en el despliegue, `voice.audio.chunk`) se publican en un stream JetStream de cola de trabajo con antigüedad máxima `BUS_DURABLE_MAX_AGE_S` (30 s). El servicio de reconocimiento lo consume con un consumidor durable compartido por sus réplicas, confirma cada mensaje solo cuando el procesamiento termina bien (un fallo recibe NAK con demora y se reintenta hasta `BUS_MAX_DELIVER` veces, 3 por defecto; agotados, se descarta con un registro de error), y limita los mensajes sin confirmar a `BUS_MAX_INFLIGHT`. El resto de los asuntos sigue en NATS básico, sin persistencia.
 
 ## Alternativas consideradas
 - **Persistir todos los asuntos**: más latencia y almacenamiento sin beneficio para eventos que se regeneran.

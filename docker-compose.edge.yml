@@ -1,0 +1,53 @@
+# Emulación de un equipo de borde (revisión del tutor, 2.5): todos los contenedores comparten los mismos
+# EDGE_CPUSET núcleos (por defecto 4, como un mini-PC o una Raspberry Pi 5) y cada uno tiene memoria acotada.
+# Emula el número de núcleos y la memoria, NO la velocidad de cada núcleo (un núcleo del M4 Pro es más rápido).
+#   EDGE_CPUSET=0-3 docker compose -f docker-compose.yml -f docker-compose.whisper.yml -f docker-compose.edge.yml up -d
+services:
+  actuator-control:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  actuator-db:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  auth:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  auth-db:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  gateway:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  grafana:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  nats:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  nlp:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  nlp-db:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  prometheus:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  sign-translation:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  signs-db:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  stt:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_STT_MEM:-2g}
+  telemetry:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  telemetry-db:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}
+  voice-capture:
+    cpuset: "${EDGE_CPUSET:-0-3}"
+    mem_limit: ${EDGE_MEM:-256m}

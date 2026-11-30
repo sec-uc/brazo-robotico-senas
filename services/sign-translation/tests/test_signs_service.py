@@ -1,6 +1,7 @@
 """Traducción a señas: fiabilidad ante glosas desconocidas (QA-12), vocabulario por API sin
 redespliegue (QA-04), repositorio y propagación de la traza."""
 import asyncio
+import json
 import sqlite3
 
 import pytest
@@ -166,3 +167,29 @@ def test_sign_motion_travels_as_keyframes_and_is_validated(st):
     assert [[t.angle for t in pose] for pose in gestures[0].keyframes] == [[100] * 15, [80] * 15]
     bad = c.put("/signs/MAL", headers=h, json={"gloss": "MAL", "angles": [90] * 15, "motion": [[1, 2]]})
     assert bad.status_code == 422
+
+
+@pytest.mark.parametrize("body", [
+    {"angles": [181] * 15}, {"angles": [-1] * 15},
+    {"angles": [90] * 15, "motion": [[181] * 15]}, {"angles": [90] * 15, "hold_ms": -1},
+])
+def test_sign_outside_protocol_is_rejected(st, body):
+    """F03: lo que /plan no podría planificar no se guarda."""
+    _, c, h = st
+    assert c.put("/signs/MALA", headers=h, json={"gloss": "MALA", **body}).status_code == 422
+
+
+@pytest.mark.parametrize("body", [{"glosses": [123]}, {"glosses": "HOLA"}, {"glosses": [], "fingerspell": "no"}])
+def test_malformed_plan_request_is_422(st, body):
+    """F04: entrada mal formada en /plan es 422, no 500."""
+    _, c, _ = st
+    assert TestClient(c.app, raise_server_exceptions=False).post("/plan", json=body).status_code == 422
+
+
+def test_stored_sign_outside_protocol_does_not_break_planning(st):
+    """F03: una fila antigua fuera de rango se omite (se deletrea) en lugar de dar 500."""
+    m, c, _ = st
+    with m.repo._conn() as conn:
+        conn.execute("INSERT INTO signs (gloss, angles) VALUES ('VIEJA', ?)", (json.dumps([200] * 15),))
+    r = c.post("/plan", json={"glosses": ["VIEJA"], "fingerspell": False})
+    assert r.status_code == 200 and r.json()["unknown_glosses"] == ["VIEJA"]

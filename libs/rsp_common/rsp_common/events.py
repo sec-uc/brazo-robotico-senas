@@ -3,10 +3,12 @@
 Cada etapa del pipeline publica UN tipo de evento en UN asunto (subject) NATS.
 El contrato es la única dependencia entre servicios: un servicio puede
 reescribirse en otro lenguaje o cambiar de proveedor (Whisper → Vosk,
-diccionario → modelo neuronal) sin que los demás lo noten. El driver de
-actuadores puede pasar de USB a ROS 2 solo si el robot respeta el contrato
-de articulaciones; con otro número de articulaciones hace falta una versión
-nueva de los contratos.
+diccionario → modelo neuronal) sin que los demás lo noten. El contrato no fija
+el número de articulaciones: cada robot publica su modelo de articulaciones
+(identificadores, límites y orden) en el servicio de actuadores, que descarta
+las que no tiene; el vocabulario declara la longitud de sus poses
+(JOINT_COUNT). El driver puede pasar de USB a ROS 2 sin una versión nueva de
+los contratos.
 
 Convención de asuntos:  <dominio>.<entidad>.<hecho>
     voice.audio.chunk         captura de voz  → STT
@@ -58,6 +60,12 @@ class BaseEvent(BaseModel):
         default_factory=dict,
         description="marcas de tiempo acumuladas por etapa, p.ej. {'captured': ..., 'transcribed': ...}",
     )
+    origin_id: str | None = Field(
+        default=None,
+        description="identificador del ingreso (audio o texto) que originó la cadena; lo fija la captura y lo "
+                    "propaga cada etapa, para que el control de actuadores descarte planes repetidos "
+                    "(la entrada se entrega al menos una vez)",
+    )
     options: dict[str, Any] = Field(
         default_factory=dict,
         description="preferencias del cliente que viajan por todo el pipeline: "
@@ -99,7 +107,7 @@ class GlossSequence(BaseEvent):
 
 # ---------------------------------------------------------------- señas → actuadores
 class ServoTarget(BaseModel):
-    servo_id: int = Field(ge=1, le=15)
+    servo_id: int = Field(ge=1, description="articulación del modelo de articulaciones del robot (sin máximo fijo)")
     angle: int = Field(ge=0, le=180)
 
 

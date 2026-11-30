@@ -43,10 +43,20 @@ def test_trace_and_options_survive_json_round_trip():
     assert back.options == {"dry_run": True} and back == ev
 
 
-@pytest.mark.parametrize("servo_id,angle", [(0, 90), (16, 90), (1, -1), (1, 181)])
+@pytest.mark.parametrize("servo_id,angle", [(0, 90), (1, -1), (1, 181)])
 def test_servo_target_rejects_out_of_protocol_values(servo_id, angle):
     with pytest.raises(ValidationError):
         ServoTarget(servo_id=servo_id, angle=angle)
+
+
+def test_servo_target_does_not_fix_the_number_of_joints():
+    """El contrato no fija 15 articulaciones: el actuador de cada robot descarta las que no tiene."""
+    assert ServoTarget(servo_id=16, angle=90).servo_id == 16
+
+
+def test_origin_id_travels_with_the_event():
+    ev = GlossSequence(session_id="s", source_text="x", glosses=["X"], origin_id="a1")
+    assert GlossSequence.model_validate_json(ev.model_dump_json()).origin_id == "a1"
 
 
 def test_audio_chunk_language_hint_is_constrained():
@@ -330,3 +340,64 @@ def test_database_helper_is_portable_and_transactional(tmp_path):
             1 / 0
     with db.conn() as c:  # la transacción fallida no dejó rastro
         assert c.execute("SELECT COUNT(*) AS n FROM t").fetchone()["n"] == 1
+
+
+# ---------------------------------------------------------------- regresiones de la auditoría externa
+def _durable(fail: bool, delivered: int = 1):
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    bus = EventBus("nats://x", "t")
+    bus._nc, bus._js, bus.durable_subjects = object(), None, {Subjects.AUDIO_CHUNK}
+    cbs = []
+
+    async def subscribe(*a, **kw):
+        cbs.append(kw["cb"])
+
+    bus._js = SimpleNamespace(subscribe=subscribe)
+    msg = SimpleNamespace(data=AudioChunk(session_id="s", audio_b64="").model_dump_json().encode(),
+                          subject=Subjects.AUDIO_CHUNK, ack=AsyncMock(), nak=AsyncMock(), term=AsyncMock(),
+                          metadata=SimpleNamespace(num_delivered=delivered))
+
+    async def handler(_):
+        if fail:
+            raise RuntimeError("fallo")
+
+    async def run():
+        await bus.subscribe(Subjects.AUDIO_CHUNK, handler, queue="stt")
+        await cbs[0](msg)
+        await asyncio.gather(*bus._tasks)
+
+    asyncio.run(run())
+    return msg
+
+
+def test_durable_ack_only_on_success_and_bounded_retries():
+    """F01: un fallo no confirma (NAK para reintentar); agotados los intentos, se termina de forma visible."""
+    ok = _durable(False)
+    assert ok.ack.await_count == 1 and ok.nak.await_count == 0
+    retry = _durable(True, delivered=1)
+    assert retry.ack.await_count == 0 and retry.nak.await_count == 1
+    last = _durable(True, delivered=3)
+    assert last.ack.await_count == 0 and last.nak.await_count == 0 and last.term.await_count == 1
+
+
+def test_ready_is_503_without_bus_and_health_stays_liveness():
+    """F05: readiness separada de liveness."""
+    from rsp_testkit import FakeBus
+    s = Service("t-ready")
+    s.bus = FakeBus(connected=False)
+    c = TestClient(s.app)
+    assert c.get("/ready").status_code == 503 and c.get("/health").status_code == 200
+    s.bus = FakeBus(connected=True)
+    assert c.get("/ready").status_code == 200
+
+
+@pytest.mark.parametrize("missing", ["exp", "iat", "sub"])
+def test_token_without_required_claim_is_rejected(monkeypatch, missing):
+    """F08: un token bien firmado sin exp/iat/sub no se acepta."""
+    import time
+    monkeypatch.setenv("AUTH_SECRET", SECRET)
+    claims = {"sub": "op", "roles": ["operator"], "iat": int(time.time()), "exp": int(time.time()) + 60}
+    claims.pop(missing)
+    with pytest.raises(jwt.PyJWTError):
+        auth.decode_token(jwt.encode(claims, SECRET, algorithm="HS256"))

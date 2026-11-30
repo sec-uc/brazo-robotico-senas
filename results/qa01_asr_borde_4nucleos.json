@@ -1,0 +1,65 @@
+{
+ "experiment": "qa01_asr_borde_4nucleos",
+ "environment": {
+  "timestamp_utc": "2026-11-20T13:37:04+00:00",
+  "host": "macOS-26.5.2-arm64-arm-64bit",
+  "cpu": "Apple M4 Pro",
+  "cpus": 12,
+  "docker": "28.1.1",
+  "git_commit": "da6e3ab",
+  "git_dirty": false,
+  "stt_provider": "whisper",
+  "stt_provider_correccion": "2026-11-20: decía 'kichwa-nativo' porque RSP_STT_PROVIDER quedó exportada del paso anterior del guion; el reconocimiento medido fue el contenedor stt con faster-whisper base (docker-compose.whisper.yml). El servicio nativo de ese paso seguía vivo, pero no consumió audio: su última transcripción es de las 13:35:18 UTC y desde entonces solo registra fallos de reconexión a NATS."
+ },
+ "label": "borde_4nucleos",
+ "corpus": "audio_tts",
+ "n": 60,
+ "done": 60,
+ "empty_transcripts": 3,
+ "by_set": {
+  "corpus": {
+   "gloss": 37,
+   "n": 60
+  }
+ },
+ "software_ms": {
+  "n": 60,
+  "mean": 944.5833333333334,
+  "median": 429.5,
+  "p95": 2282.1,
+  "sd": 806.5433524482928,
+  "min": 309,
+  "max": 2602
+ },
+ "stt_ms": {
+  "n": 60,
+  "mean": 942.5166666666667,
+  "median": 427.5,
+  "p95": 2278.25,
+  "sd": 806.3290847649321,
+  "min": 307,
+  "max": 2600
+ },
+ "exact_match_rate": 0.5833333333333334,
+ "mean_wer": 0.475,
+ "gloss_match_rate": 0.6166666666666667,
+ "qa01_target_ms": 1500,
+ "meets_target_p95": false,
+ "by_voice": {
+  "Eddy (Español (México))": {
+   "exact": 6,
+   "gloss": 6,
+   "n": 20
+  },
+  "Mónica": {
+   "exact": 16,
+   "gloss": 17,
+   "n": 20
+  },
+  "Paulina": {
+   "exact": 13,
+   "gloss": 14,
+   "n": 20
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+  "herramienta": "lizard 1.26.1",
+  "umbral_ccn": 10,
+  "actual": {
+    "kichwa-app-api": {
+      "todo": {
+        "funciones": 294,
+        "ccn_media": 4.5,
+        "ccn_p95": 12,
+        "ccn_max": 35,
+        "funciones_ccn_mayor_10": 23,
+        "proporcion_ccn_mayor_10": 0.0782,
+        "modulos": 28,
+        "ce_media": 1.5,
+        "ce_max": 12
+      },
+      "sin_codigo_muerto": {
+        "funciones": 294,
+        "ccn_media": 4.5,
+        "ccn_p95": 12,
+        "ccn_max": 35,
+        "funciones_ccn_mayor_10": 23,
+        "proporcion_ccn_mayor_10": 0.0782,
+        "modulos": 28,
+        "ce_media": 1.5,
+        "ce_max": 12
+      },
+      "funciones_mas_complejas": [
+        "kichwa-app-api/kichwa_translator/pipeline.py:_post_process_kichwa_transcription",
+        "kichwa-app-api/kichwa_translator/audio/distil_whisper_processor.py:transcribe",
+        "kichwa-app-api/kichwa_translator/pipeline.py:_initialize_components",
+        "kichwa-app-api/kichwa_translator/pipeline.py:_transcribe_audio",
+        "kichwa-app-api/kichwa_translator/pipeline.py:_classify_words"
+      ]
+    },
+    "robot_conection_app": {
+      "todo": {
+        "funciones": 545,
+        "ccn_media": 3.05,
+        "ccn_p95": 11,
+        "ccn_max": 83,
+        "funciones_ccn_mayor_10": 29,
+        "proporcion_ccn_mayor_10": 0.0532,
+        "modulos": 39,
+        "ce_media": 2.49,
+        "ce_max": 13
+      },
+      "sin_codigo_muerto": {
+        "funciones": 506,
+        "ccn_media": 2.6,
+        "ccn_p95": 9,
+        "ccn_max": 62,
+        "funciones_ccn_mayor_10": 20,
+        "proporcion_ccn_mayor_10": 0.0395,
+        "modulos": 38,
+        "ce_media": 2.21,
+        "ce_max": 11
+      },
+      "funciones_mas_complejas": [
+        "robot_conection_app/lib/presentation/home/screens/sign_language_screen.dart:_SignLanguageScreenState::build",
+        "robot_conection_app/lib/presentation/home/screens/TranscripcionGestos/transcription_gestures_view.dart:_TranscriptionGesturesViewState::build",
+        "robot_conection_app/lib/infraestructure/service/brazo/dataset/excel_dataset_service.dart:ExcelDatasetService::loadExcelDataset",
+        "robot_conection_app/lib/presentation/home/screens/TranscripcionGestos/Transcription_gestures_model.dart:TranscriptionGesturesModel::_processRecognizedItemFromApiWithTranslation",
+        "robot_conection_app/lib/presentation/home/screens/sign_language_screen.dart:_SignLanguageScreenState::_stopRecordingAndProcess"
+      ]
+    }
+  },
+  "propuesta": {
+    "robot-signs-platform": {
+      "todo": {
+        "funciones": 192,
+        "ccn_media": 3.02,
+        "ccn_p95": 9,
+        "ccn_max": 16,
+        "funciones_ccn_mayor_10": 4,
+        "proporcion_ccn_mayor_10": 0.0208,
+        "modulos": 22,
+        "ce_media": 1.59,
+        "ce_max": 7
+      },
+      "sin_codigo_muerto": {
+        "funciones": 192,
+        "ccn_media": 3.02,
+        "ccn_p95": 9,
+        "ccn_max": 16,
+        "funciones_ccn_mayor_10": 4,
+        "proporcion_ccn_mayor_10": 0.0208,
+        "modulos": 22,
+        "ce_media": 1.59,
+        "ce_max": 7
+      },
+      "funciones_mas_complejas": [
+        "robot-signs-platform/services/telemetry/app/main.py:summary",
+        "robot-signs-platform/services/telemetry/app/main.py:on_event",
+        "robot-signs-platform/services/actuator-control/app/hardware.py:load_from",
+        "robot-signs-platform/services/actuator-control/app/drivers.py:segment",
+        "robot-signs-platform/services/stt/app/providers.py:transcribe"
+      ]
+    },
+    "rsp-mobile-client": {
+      "todo": {
+        "funciones": 448,
+        "ccn_media": 2.29,
+        "ccn_p95": 6,
+        "ccn_max": 36,
+        "funciones_ccn_mayor_10": 7,
+        "proporcion_ccn_mayor_10": 0.0156,
+        "modulos": 40,
+        "ce_media": 2.88,
+        "ce_max": 12
+      },
+      "sin_codigo_muerto": {
+        "funciones": 448,
+        "ccn_media": 2.29,
+        "ccn_p95": 6,
+        "ccn_max": 36,
+        "funciones_ccn_mayor_10": 7,
+        "proporcion_ccn_mayor_10": 0.0156,
+        "modulos": 40,
+        "ce_media": 2.88,
+        "ce_max": 12
+      },
+      "funciones_mas_complejas": [
+        "rsp-mobile-client/lib/presentation/home/screens/TranscripcionGestos/transcription_gestures_view.dart:_TranscriptionGesturesViewState::build",
+        "rsp-mobile-client/lib/presentation/home/screens/TranscripcionGestos/Transcription_gestures_model.dart:TranscriptionGesturesModel::_onEvent",
+        "rsp-mobile-client/lib/presentation/home/screens/TranscripcionGestos/widgets/stage_panel.dart:StagePanel::build",
+        "rsp-mobile-client/lib/ui/responsive_helper.dart:ResponsiveHelper::responsive",
+        "rsp-mobile-client/lib/presentation/home/screens/TranscripcionGestos/Transcription_gestures_model.dart:TranscriptionGesturesModel::_runSession"
+      ]
+    }
+  }
+}

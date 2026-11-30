@@ -18,7 +18,7 @@ from dataclasses import dataclass
 
 HEADER_BYTE = 200
 BAUD_RATE = 9600
-SERVO_COUNT = 15
+SERVO_COUNT = 15  # de esta instancia; el contrato de eventos no lo fija (GET /actuator/servos lo publica)
 
 
 @dataclass(frozen=True)
@@ -107,15 +107,20 @@ def to_channels(pose: dict[int, int]) -> dict[int, int]:
 
 def clamp(servo_id: int, angle: int) -> int:
     spec = SERVOS.get(servo_id)
-    if spec is None:
-        return angle
+    if spec is None:  # el contrato no fija el número de articulaciones: las que el robot no tiene no se mueven
+        raise ValueError(f"el robot no tiene la articulación {servo_id}")
     return max(spec.min_angle, min(spec.max_angle, angle))
 
 
 def order_targets(targets: dict[int, int]) -> list[tuple[int, int]]:
-    """Devuelve [(servo_id, ángulo_seguro)] en el orden de ejecución del brazo."""
-    ordered = [(sid, clamp(sid, targets[sid])) for sid in EXECUTION_ORDER if sid in targets]
-    rest = [(sid, clamp(sid, a)) for sid, a in targets.items() if sid not in EXECUTION_ORDER]
+    """Devuelve [(servo_id, ángulo_seguro)] en el orden de ejecución del brazo.
+
+    Las articulaciones que este robot no tiene se descartan aquí (nunca se envía un ángulo sin recortar):
+    una seña escrita para un modelo de articulaciones mayor se ejecuta con las que existen.
+    """
+    known = {sid: a for sid, a in targets.items() if sid in SERVOS}
+    ordered = [(sid, clamp(sid, known[sid])) for sid in EXECUTION_ORDER if sid in known]
+    rest = [(sid, clamp(sid, a)) for sid, a in known.items() if sid not in EXECUTION_ORDER]
     return ordered + rest
 
 

@@ -1,0 +1,46 @@
+{
+  "experiment": "qa01_replica_monolito",
+  "environment": {
+    "timestamp_utc": "2026-11-20T13:27:15+00:00",
+    "host": "macOS-26.5.2-arm64-arm-64bit",
+    "cpu": "Apple M4 Pro",
+    "cpus": 12,
+    "docker": "28.1.1",
+    "git_commit": "da6e3ab",
+    "git_dirty": false,
+    "stt_provider": "kichwa-nativo"
+  },
+  "label": "monolito",
+  "system_under_test": "monolito",
+  "reps": 5,
+  "n": 600,
+  "plan": "docs/plan-replica-qa01.md (etiqueta plan-replica-qa01)",
+  "by_system": {
+    "actual": {
+      "n": 300,
+      "valid": 237,
+      "wall_ms": {
+        "n": 237,
+        "mean": 940.8776371308016,
+        "median": 513.2,
+        "p95": 4661.82,
+        "sd": 1817.0201389603842,
+        "min": 84.9,
+        "max": 11605.1
+      }
+    },
+    "monolito": {
+      "n": 300,
+      "valid": 238,
+      "wall_ms": {
+        "n": 238,
+        "mean": 910.131512605042,
+        "median": 575.05,
+        "p95": 2013.0699999999579,
+        "sd": 1603.5593170658692,
+        "min": 141.3,
+        "max": 11948.3
+      }
+    }
+  }
+}

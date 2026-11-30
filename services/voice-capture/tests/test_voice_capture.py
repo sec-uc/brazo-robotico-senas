@@ -71,3 +71,11 @@ def test_invalid_language_hint_is_422_not_500(svc, path, kwargs):
     m, c, bus = svc
     c = TestClient(m.app, raise_server_exceptions=False)
     assert c.post(path, **kwargs).status_code == 422 and bus.published == []
+
+
+@pytest.mark.parametrize("options", ["[1]", "3", '{"dry_run": "false"}', '{"fingerspell": 1}'])
+def test_options_must_be_object_with_boolean_flags(svc, options):
+    """F04: options que no es objeto, o banderas no booleanas, dan 422 antes de tocar el audio."""
+    _, c, bus = svc
+    r = c.post("/sessions/s/audio", files={"file": ("x.wav", b"x", "audio/wav")}, data={"options": options})
+    assert r.status_code == 422 and not bus.published

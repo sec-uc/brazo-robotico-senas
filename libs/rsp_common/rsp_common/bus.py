@@ -55,6 +55,8 @@ class EventBus:
         self.max_inflight = int(os.getenv("BUS_MAX_INFLIGHT", "64"))
         self._sem = asyncio.Semaphore(self.max_inflight)
         self.durable_subjects = _env_subjects("BUS_DURABLE_SUBJECTS")
+        self.max_deliver = int(os.getenv("BUS_MAX_DELIVER", "3"))
+        self.retry_delay_s = float(os.getenv("BUS_RETRY_DELAY_S", "1"))
 
     async def _ensure_stream(self) -> None:
         from nats.js.api import RetentionPolicy, StreamConfig
@@ -72,7 +74,7 @@ class EventBus:
             except BadRequestError:  # otro servicio lo creó a la vez
                 pass
 
-    async def _dispatch(self, fn, *args, on_done=None) -> None:
+    async def _dispatch(self, fn, *args, on_ok=None, on_fail=None) -> None:
         """Ejecuta `fn` como tarea propia sin superar `max_inflight`.
 
         El cupo se toma AQUÍ, en el callback de NATS y antes de crear la tarea:
@@ -82,14 +84,18 @@ class EventBus:
         await self._sem.acquire()
 
         async def run() -> None:
+            ok = False
             try:
                 await fn(*args)
+                ok = True
             except Exception:  # noqa: BLE001
                 log.exception("error procesando mensaje")
             finally:
                 self._sem.release()
-                if on_done is not None:
-                    await on_done()
+            # ACK solo tras éxito: un fallo no debe borrar el mensaje de la cola de trabajo
+            done = on_ok if ok else on_fail
+            if done is not None:
+                await done()
 
         task = asyncio.create_task(run())
         self._tasks.add(task)
@@ -164,8 +170,21 @@ class EventBus:
                 if durable:
                     await msg.term()  # nunca será válido: no reintentar
                 return
-            # se confirma (ack) al terminar el handler: si el proceso muere antes, JetStream lo reentrega
-            await self._dispatch(handler, event, on_done=msg.ack if durable else None)
+            if not durable:
+                await self._dispatch(handler, event)
+                return
+
+            async def fail() -> None:
+                # reintento acotado; agotado, se descarta de forma visible (no en silencio)
+                n = getattr(getattr(msg, "metadata", None), "num_delivered", 1) or 1
+                if n < self.max_deliver:
+                    await msg.nak(delay=self.retry_delay_s * n)
+                else:
+                    log.error("descartado %s tras %s intentos (event_id=%s)", msg.subject, n, event.event_id)
+                    await msg.term()
+
+            # ack al terminar con éxito: si el proceso muere antes, JetStream lo reentrega
+            await self._dispatch(handler, event, on_ok=msg.ack, on_fail=fail)
 
         if durable:
             from nats.js.api import ConsumerConfig

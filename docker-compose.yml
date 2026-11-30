@@ -53,7 +53,7 @@ services:
       retries: 10
 
   # ------------------------------------------------------------ borde
-  gateway:   # sin estado: no tiene base de datos
+  gateway:   # su único estado: el dueño de cada sesión (SQLite en el volumen gateway-data)
     <<: *common
     build: { context: ., dockerfile: services/gateway/Dockerfile }
     ports: ["${GATEWAY_PORT:-8080}:8000"]   # GATEWAY_PORT=8081 si el 8080 está ocupado (y GATEWAY=http://127.0.0.1:8081 para los scripts)
@@ -63,6 +63,8 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-*}
       # con el actuador nativo (brazo USB en macOS): ACTUATOR_URL=http://host.docker.internal:8006
       ACTUATOR_URL: ${ACTUATOR_URL:-http://actuator-control:8000}
+      GATEWAY_DB_PATH: /data/sessions.db
+    volumes: ["gateway-data:/data"]
     extra_hosts: ["host.docker.internal:host-gateway"]
 
   auth:
@@ -227,6 +229,7 @@ networks:
   telemetry-data: { internal: true }
 
 volumes:
+  gateway-data:
   auth-pg:
   nlp-pg:
   signs-pg:

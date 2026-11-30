@@ -1,0 +1,601 @@
+rep,pos,file,voice,reference,system,first,status,wall_ms,transcript,polls,valid
+1,0,manzana__v0.wav,Paulina,manzana,monolito,True,done,680.8,Máncana.,,True
+1,0,manzana__v0.wav,Paulina,manzana,actual,False,done,624.2,Monsana.,1,True
+1,1,mas_o_menos__v0.wav,Paulina,más o menos,actual,True,done,107.6,más o menos.,1,True
+1,1,mas_o_menos__v0.wav,Paulina,más o menos,monolito,False,done,173.0,más o menos.,,True
+1,2,arriba__v2.wav,Eddy (Español (México)),arriba,actual,True,done,610.4,arriba.,1,True
+1,2,arriba__v2.wav,Eddy (Español (México)),arriba,monolito,False,done,691.0,arriba.,,True
+1,3,cuatro__v2.wav,Eddy (Español (México)),cuatro,monolito,True,done,550.0,4,,True
+1,3,cuatro__v2.wav,Eddy (Español (México)),cuatro,actual,False,done,510.7,4,1,True
+1,4,arriba__v0.wav,Paulina,arriba,monolito,True,done,529.4,arriba.,,True
+1,4,arriba__v0.wav,Paulina,arriba,actual,False,done,459.9,arriba.,1,True
+1,5,mejor__v1.wav,Mónica,mejor,actual,True,done,481.0,mejor,1,True
+1,5,mejor__v1.wav,Mónica,mejor,monolito,False,done,523.7,mejor,,True
+1,6,miel__v0.wav,Paulina,miel,monolito,True,done,588.3,miel,,True
+1,6,miel__v0.wav,Paulina,miel,actual,False,done,505.9,miel,1,True
+1,7,mama__v1.wav,Mónica,mamá,monolito,True,done,635.0,¡Mama!,,True
+1,7,mama__v1.wav,Mónica,mamá,actual,False,done,577.5,¡Mamá!,1,True
+1,8,un_ratito__v1.wav,Mónica,un ratito,monolito,True,done,631.9,Un ratito.,,True
+1,8,un_ratito__v1.wav,Mónica,un ratito,actual,False,done,554.5,Un ratito.,1,True
+1,9,hola__v0.wav,Paulina,hola,monolito,True,done,519.7,Hola.,,True
+1,9,hola__v0.wav,Paulina,hola,actual,False,done,437.6,Hola.,1,True
+1,10,uno__v1.wav,Mónica,uno,actual,True,done,421.7,Una,1,True
+1,10,uno__v1.wav,Mónica,uno,monolito,False,done,508.0,Una,,True
+1,11,mil__v0.wav,Paulina,mil,actual,True,done,537.6,mil,1,True
+1,11,mil__v0.wav,Paulina,mil,monolito,False,done,656.0,mil,,True
+1,12,mal__v0.wav,Paulina,mal,monolito,True,done,533.2,Mal,,True
+1,12,mal__v0.wav,Paulina,mal,actual,False,done,426.5,Mal,1,True
+1,13,agua__v2.wav,Eddy (Español (México)),agua,actual,True,done,7062.3,,1,False
+1,13,agua__v2.wav,Eddy (Español (México)),agua,monolito,False,done,10882.1,con el de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de la cinta de,,True
+1,14,hola__v1.wav,Mónica,hola,monolito,True,done,169.3,Hola,,True
+1,14,hola__v1.wav,Mónica,hola,actual,False,done,130.4,Hola,1,True
+1,15,mas_o_menos__v1.wav,Mónica,más o menos,monolito,True,done,654.9,más o menos.,,True
+1,15,mas_o_menos__v1.wav,Mónica,más o menos,actual,False,done,556.4,más o menos.,1,True
+1,16,bien__v1.wav,Mónica,bien,monolito,True,done,512.2,Bien.,,True
+1,16,bien__v1.wav,Mónica,bien,actual,False,done,477.0,Bien.,1,True
+1,17,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,monolito,True,done,647.6,más o menos.,,True
+1,17,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,actual,False,done,531.1,más o menos.,1,True
+1,18,cuatro__v0.wav,Paulina,cuatro,actual,True,done,98.1,,1,False
+1,18,cuatro__v0.wav,Paulina,cuatro,monolito,False,done,162.1,,,False
+1,19,un_ratito__v2.wav,Eddy (Español (México)),un ratito,actual,True,done,587.0,un gratito.,1,True
+1,19,un_ratito__v2.wav,Eddy (Español (México)),un ratito,monolito,False,done,686.0,un brato.,,True
+1,20,ocho__v2.wav,Eddy (Español (México)),ocho,actual,True,done,109.3,,1,False
+1,20,ocho__v2.wav,Eddy (Español (México)),ocho,monolito,False,done,174.5,,,False
+1,21,moneda__v1.wav,Mónica,moneda,monolito,True,done,528.4,moneda,,True
+1,21,moneda__v1.wav,Mónica,moneda,actual,False,done,463.6,moneda,1,True
+1,22,manzana__v2.wav,Eddy (Español (México)),manzana,monolito,True,done,1492.8,,,False
+1,22,manzana__v2.wav,Eddy (Español (México)),manzana,actual,False,done,6833.4,,1,False
+1,23,moneda__v0.wav,Paulina,moneda,monolito,True,done,670.5,¡Modida!,,True
+1,23,moneda__v0.wav,Paulina,moneda,actual,False,done,617.2,¡Muenida!,1,True
+1,24,mama__v0.wav,Paulina,mamá,monolito,True,done,5605.1,¡Mama!,,True
+1,24,mama__v0.wav,Paulina,mamá,actual,False,done,9776.3,No me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me,1,True
+1,25,mesero__v0.wav,Paulina,mesero,actual,True,done,595.9,Mesero,1,True
+1,25,mesero__v0.wav,Paulina,mesero,monolito,False,done,607.6,Mesero,,True
+1,26,un_ratito__v0.wav,Paulina,un ratito,monolito,True,done,646.5,un ratito.,,True
+1,26,un_ratito__v0.wav,Paulina,un ratito,actual,False,done,563.3,un ratito.,1,True
+1,27,abajo__v2.wav,Eddy (Español (México)),abajo,actual,True,done,5349.6,"No, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no",1,True
+1,27,abajo__v2.wav,Eddy (Español (México)),abajo,monolito,False,done,683.2,¡Adiós!,,True
+1,28,mano__v1.wav,Mónica,mano,monolito,True,done,616.2,Mano.,,True
+1,28,mano__v1.wav,Mónica,mano,actual,False,done,532.2,Mano.,1,True
+1,29,manzana__v1.wav,Mónica,manzana,monolito,True,done,609.9,Mancena,,True
+1,29,manzana__v1.wav,Mónica,manzana,actual,False,done,535.4,Manzana.,1,True
+1,30,hola__v2.wav,Eddy (Español (México)),hola,actual,True,done,94.7,,1,False
+1,30,hola__v2.wav,Eddy (Español (México)),hola,monolito,False,done,150.8,,,False
+1,31,mano__v0.wav,Paulina,mano,actual,True,done,544.3,mano,1,True
+1,31,mano__v0.wav,Paulina,mano,monolito,False,done,547.5,mano,,True
+1,32,mejor__v2.wav,Eddy (Español (México)),mejor,actual,True,done,516.4,de color.,1,True
+1,32,mejor__v2.wav,Eddy (Español (México)),mejor,monolito,False,done,652.7,de color.,,True
+1,33,manana__v0.wav,Paulina,mañana,monolito,True,done,674.1,Manllana.,,True
+1,33,manana__v0.wav,Paulina,mañana,actual,False,done,579.1,mañana,1,True
+1,34,mil__v1.wav,Mónica,mil,actual,True,done,111.9,,1,False
+1,34,mil__v1.wav,Mónica,mil,monolito,False,done,167.5,,,False
+1,35,mejor__v0.wav,Paulina,mejor,actual,True,done,485.6,mejor.,1,True
+1,35,mejor__v0.wav,Paulina,mejor,monolito,False,done,537.4,mejor.,,True
+1,36,ocho__v1.wav,Mónica,ocho,actual,True,done,535.3,Ocho.,1,True
+1,36,ocho__v1.wav,Mónica,ocho,monolito,False,done,574.4,Ocho.,,True
+1,37,mama__v2.wav,Eddy (Español (México)),mamá,actual,True,done,111.7,,1,False
+1,37,mama__v2.wav,Eddy (Español (México)),mamá,monolito,False,done,177.7,,,False
+1,38,cuatro__v1.wav,Mónica,cuatro,actual,True,done,108.8,,1,False
+1,38,cuatro__v1.wav,Mónica,cuatro,monolito,False,done,165.8,,,False
+1,39,bien__v0.wav,Paulina,bien,actual,True,done,572.2,Bien.,1,True
+1,39,bien__v0.wav,Paulina,bien,monolito,False,done,531.5,Bien.,,True
+1,40,mesero__v2.wav,Eddy (Español (México)),mesero,actual,True,done,607.6,el besero.,1,True
+1,40,mesero__v2.wav,Eddy (Español (México)),mesero,monolito,False,done,655.7,un besero.,,True
+1,41,mesero__v1.wav,Mónica,mesero,monolito,True,done,649.9,Me siro.,,True
+1,41,mesero__v1.wav,Mónica,mesero,actual,False,done,586.8,Me siro.,1,True
+1,42,mal__v2.wav,Eddy (Español (México)),mal,monolito,True,done,164.4,,,False
+1,42,mal__v2.wav,Eddy (Español (México)),mal,actual,False,done,104.3,,1,False
+1,43,miel__v2.wav,Eddy (Español (México)),miel,actual,True,done,108.0,,1,False
+1,43,miel__v2.wav,Eddy (Español (México)),miel,monolito,False,done,212.6,,,False
+1,44,abajo__v1.wav,Mónica,abajo,monolito,True,done,747.4,¡Adiós!,,True
+1,44,abajo__v1.wav,Mónica,abajo,actual,False,done,750.7,¡Adiós!,1,True
+1,45,bien__v2.wav,Eddy (Español (México)),bien,monolito,True,done,679.4,bien.,,True
+1,45,bien__v2.wav,Eddy (Español (México)),bien,actual,False,done,516.5,bien.,1,True
+1,46,miel__v1.wav,Mónica,miel,monolito,True,done,574.9,Mil,,True
+1,46,miel__v1.wav,Mónica,miel,actual,False,done,520.8,Miel.,1,True
+1,47,agua__v1.wav,Mónica,agua,monolito,True,done,540.3,Agua.,,True
+1,47,agua__v1.wav,Mónica,agua,actual,False,done,506.6,Agua.,1,True
+1,48,manana__v2.wav,Eddy (Español (México)),mañana,actual,True,done,697.1,vayan a.,1,True
+1,48,manana__v2.wav,Eddy (Español (México)),mañana,monolito,False,done,710.6,vanyana.,,True
+1,49,manana__v1.wav,Mónica,mañana,actual,True,done,408.8,mañana,1,True
+1,49,manana__v1.wav,Mónica,mañana,monolito,False,done,473.5,mañana,,True
+1,50,uno__v0.wav,Paulina,uno,monolito,True,done,473.7,Una,,True
+1,50,uno__v0.wav,Paulina,uno,actual,False,done,412.6,Una,1,True
+1,51,mil__v2.wav,Eddy (Español (México)),mil,monolito,True,done,159.9,,,False
+1,51,mil__v2.wav,Eddy (Español (México)),mil,actual,False,done,96.2,,1,False
+1,52,arriba__v1.wav,Mónica,arriba,monolito,True,done,570.2,arriba,,True
+1,52,arriba__v1.wav,Mónica,arriba,actual,False,done,518.9,Arriba.,1,True
+1,53,mal__v1.wav,Mónica,mal,monolito,True,done,5789.0,Mal.,,True
+1,53,mal__v1.wav,Mónica,mal,actual,False,done,588.2,Mal,1,True
+1,54,abajo__v0.wav,Paulina,abajo,monolito,True,done,715.9,¡Avajo!,,True
+1,54,abajo__v0.wav,Paulina,abajo,actual,False,done,613.3,abajo.,1,True
+1,55,ocho__v0.wav,Paulina,ocho,monolito,True,done,630.1,¡Ocho!,,True
+1,55,ocho__v0.wav,Paulina,ocho,actual,False,done,557.9,Ocho.,1,True
+1,56,moneda__v2.wav,Eddy (Español (México)),moneda,monolito,True,done,1169.3,de la,,True
+1,56,moneda__v2.wav,Eddy (Español (México)),moneda,actual,False,done,4747.3,"por favor, si no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo, no me van a dar un poco de tiempo",1,True
+1,57,mano__v2.wav,Eddy (Español (México)),mano,monolito,True,done,164.0,,,False
+1,57,mano__v2.wav,Eddy (Español (México)),mano,actual,False,done,101.9,,1,False
+1,58,agua__v0.wav,Paulina,agua,actual,True,done,663.9,¡Egué!,1,True
+1,58,agua__v0.wav,Paulina,agua,monolito,False,done,752.0,Agüe.,,True
+1,59,uno__v2.wav,Eddy (Español (México)),uno,actual,True,done,114.9,,1,False
+1,59,uno__v2.wav,Eddy (Español (México)),uno,monolito,False,done,170.8,,,False
+2,0,mejor__v2.wav,Eddy (Español (México)),mejor,monolito,True,done,598.6,de color.,,True
+2,0,mejor__v2.wav,Eddy (Español (México)),mejor,actual,False,done,580.2,de color.,1,True
+2,1,bien__v1.wav,Mónica,bien,actual,True,done,533.7,bien,1,True
+2,1,bien__v1.wav,Mónica,bien,monolito,False,done,553.9,bien,,True
+2,2,cuatro__v0.wav,Paulina,cuatro,monolito,True,done,168.9,,,False
+2,2,cuatro__v0.wav,Paulina,cuatro,actual,False,done,105.8,,1,False
+2,3,manzana__v0.wav,Paulina,manzana,actual,True,done,657.6,Mansana,1,True
+2,3,manzana__v0.wav,Paulina,manzana,monolito,False,done,707.0,Mansana,,True
+2,4,arriba__v0.wav,Paulina,arriba,monolito,True,done,532.5,arriba.,,True
+2,4,arriba__v0.wav,Paulina,arriba,actual,False,done,482.6,arriba.,1,True
+2,5,hola__v0.wav,Paulina,hola,actual,True,done,533.9,Hola.,1,True
+2,5,hola__v0.wav,Paulina,hola,monolito,False,done,615.6,Hola.,,True
+2,6,cuatro__v1.wav,Mónica,cuatro,actual,True,done,113.4,,1,False
+2,6,cuatro__v1.wav,Mónica,cuatro,monolito,False,done,176.8,,,False
+2,7,abajo__v1.wav,Mónica,abajo,monolito,True,done,809.5,¡Adiós!,,True
+2,7,abajo__v1.wav,Mónica,abajo,actual,False,done,670.4,¡Adiós!,1,True
+2,8,ocho__v0.wav,Paulina,ocho,monolito,True,done,698.4,Ocho.,,True
+2,8,ocho__v0.wav,Paulina,ocho,actual,False,done,687.0,¡Ocho!,1,True
+2,9,mama__v2.wav,Eddy (Español (México)),mamá,monolito,True,done,191.1,,,False
+2,9,mama__v2.wav,Eddy (Español (México)),mamá,actual,False,done,122.1,,1,False
+2,10,agua__v1.wav,Mónica,agua,monolito,True,done,679.4,Agua.,,True
+2,10,agua__v1.wav,Mónica,agua,actual,False,done,611.8,Agua.,1,True
+2,11,manzana__v2.wav,Eddy (Español (México)),manzana,monolito,True,done,7343.4,,,False
+2,11,manzana__v2.wav,Eddy (Español (México)),manzana,actual,False,done,8113.0,,1,False
+2,12,manana__v0.wav,Paulina,mañana,monolito,True,done,795.9,Manllana.,,True
+2,12,manana__v0.wav,Paulina,mañana,actual,False,done,852.5,Mañana.,1,True
+2,13,mesero__v2.wav,Eddy (Español (México)),mesero,monolito,True,done,1735.6,en el mesero.,,True
+2,13,mesero__v2.wav,Eddy (Español (México)),mesero,actual,False,done,9299.5,el besero.,1,True
+2,14,mas_o_menos__v1.wav,Mónica,más o menos,monolito,True,done,815.2,más o menos.,,True
+2,14,mas_o_menos__v1.wav,Mónica,más o menos,actual,False,done,631.5,Más o menos.,1,True
+2,15,arriba__v1.wav,Mónica,arriba,monolito,True,done,675.7,arriba,,True
+2,15,arriba__v1.wav,Mónica,arriba,actual,False,done,589.1,arriba,1,True
+2,16,un_ratito__v0.wav,Paulina,un ratito,monolito,True,done,633.3,un ratito.,,True
+2,16,un_ratito__v0.wav,Paulina,un ratito,actual,False,done,573.4,un ratito.,1,True
+2,17,agua__v2.wav,Eddy (Español (México)),agua,monolito,True,done,11948.3,"y con su visión, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano, el suelo de la mano,",,True
+2,17,agua__v2.wav,Eddy (Español (México)),agua,actual,False,done,11038.0,¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡,1,True
+2,18,ocho__v2.wav,Eddy (Español (México)),ocho,monolito,True,done,179.8,,,False
+2,18,ocho__v2.wav,Eddy (Español (México)),ocho,actual,False,done,116.3,,1,False
+2,19,mal__v2.wav,Eddy (Español (México)),mal,actual,True,done,118.9,,1,False
+2,19,mal__v2.wav,Eddy (Español (México)),mal,monolito,False,done,184.0,,,False
+2,20,mil__v2.wav,Eddy (Español (México)),mil,actual,True,done,120.0,,1,False
+2,20,mil__v2.wav,Eddy (Español (México)),mil,monolito,False,done,181.8,,,False
+2,21,bien__v2.wav,Eddy (Español (México)),bien,actual,True,done,492.9,bien.,1,True
+2,21,bien__v2.wav,Eddy (Español (México)),bien,monolito,False,done,572.8,bien.,,True
+2,22,mama__v1.wav,Mónica,mamá,actual,True,done,673.7,¡Mama!,1,True
+2,22,mama__v1.wav,Mónica,mamá,monolito,False,done,709.5,¡Mama!,,True
+2,23,hola__v1.wav,Mónica,hola,monolito,True,done,179.3,Hola,,True
+2,23,hola__v1.wav,Mónica,hola,actual,False,done,108.3,Hola,1,True
+2,24,mesero__v0.wav,Paulina,mesero,actual,True,done,604.4,Mecero.,1,True
+2,24,mesero__v0.wav,Paulina,mesero,monolito,False,done,663.0,Mecero.,,True
+2,25,miel__v0.wav,Paulina,miel,monolito,True,done,637.2,miel,,True
+2,25,miel__v0.wav,Paulina,miel,actual,False,done,601.9,miel,1,True
+2,26,mano__v2.wav,Eddy (Español (México)),mano,actual,True,done,120.0,,1,False
+2,26,mano__v2.wav,Eddy (Español (México)),mano,monolito,False,done,183.7,,,False
+2,27,arriba__v2.wav,Eddy (Español (México)),arriba,monolito,True,done,604.7,arriba.,,True
+2,27,arriba__v2.wav,Eddy (Español (México)),arriba,actual,False,done,644.1,arriba.,1,True
+2,28,manana__v2.wav,Eddy (Español (México)),mañana,actual,True,done,622.7,vayan a.,1,True
+2,28,manana__v2.wav,Eddy (Español (México)),mañana,monolito,False,done,632.9,vanyana.,,True
+2,29,mano__v1.wav,Mónica,mano,monolito,True,done,592.4,Mano.,,True
+2,29,mano__v1.wav,Mónica,mano,actual,False,done,513.2,Mano.,1,True
+2,30,uno__v2.wav,Eddy (Español (México)),uno,monolito,True,done,174.3,,,False
+2,30,uno__v2.wav,Eddy (Español (México)),uno,actual,False,done,106.9,,1,False
+2,31,un_ratito__v2.wav,Eddy (Español (México)),un ratito,monolito,True,done,675.1,un gratito.,,True
+2,31,un_ratito__v2.wav,Eddy (Español (México)),un ratito,actual,False,done,635.6,un gratito.,1,True
+2,32,mejor__v1.wav,Mónica,mejor,actual,True,done,548.4,mejor,1,True
+2,32,mejor__v1.wav,Mónica,mejor,monolito,False,done,596.1,mejor,,True
+2,33,mil__v0.wav,Paulina,mil,actual,True,done,583.5,mil,1,True
+2,33,mil__v0.wav,Paulina,mil,monolito,False,done,694.5,mil,,True
+2,34,uno__v0.wav,Paulina,uno,actual,True,done,456.4,Una,1,True
+2,34,uno__v0.wav,Paulina,uno,monolito,False,done,513.6,Una,,True
+2,35,cuatro__v2.wav,Eddy (Español (México)),cuatro,monolito,True,done,534.6,4,,True
+2,35,cuatro__v2.wav,Eddy (Español (México)),cuatro,actual,False,done,480.3,cuatro.,1,True
+2,36,mal__v1.wav,Mónica,mal,actual,True,done,563.4,Mal.,1,True
+2,36,mal__v1.wav,Mónica,mal,monolito,False,done,630.2,Mal.,,True
+2,37,miel__v1.wav,Mónica,miel,actual,True,done,522.4,Miel.,1,True
+2,37,miel__v1.wav,Mónica,miel,monolito,False,done,653.6,Mil,,True
+2,38,bien__v0.wav,Paulina,bien,monolito,True,done,551.8,Bien.,,True
+2,38,bien__v0.wav,Paulina,bien,actual,False,done,532.8,bien,1,True
+2,39,moneda__v2.wav,Eddy (Español (México)),moneda,monolito,True,done,785.0,son negras.,,True
+2,39,moneda__v2.wav,Eddy (Español (México)),moneda,actual,False,done,852.0,le da.,1,True
+2,40,mama__v0.wav,Paulina,mamá,actual,True,done,11605.1,No me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me,1,True
+2,40,mama__v0.wav,Paulina,mamá,monolito,False,done,10191.0,no me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me,,True
+2,41,miel__v2.wav,Eddy (Español (México)),miel,actual,True,done,115.9,,1,False
+2,41,miel__v2.wav,Eddy (Español (México)),miel,monolito,False,done,173.4,,,False
+2,42,mal__v0.wav,Paulina,mal,monolito,True,done,524.5,Mal,,True
+2,42,mal__v0.wav,Paulina,mal,actual,False,done,473.3,Mal,1,True
+2,43,agua__v0.wav,Paulina,agua,actual,True,done,667.6,¡Egué!,1,True
+2,43,agua__v0.wav,Paulina,agua,monolito,False,done,728.5,Agüe.,,True
+2,44,ocho__v1.wav,Mónica,ocho,monolito,True,done,590.4,Ocho.,,True
+2,44,ocho__v1.wav,Mónica,ocho,actual,False,done,688.3,ocho,1,True
+2,45,manzana__v1.wav,Mónica,manzana,monolito,True,done,607.5,Mantena,,True
+2,45,manzana__v1.wav,Mónica,manzana,actual,False,done,561.1,Mancena,1,True
+2,46,abajo__v2.wav,Eddy (Español (México)),abajo,actual,True,done,776.6,"¡Bah, Michael!",1,True
+2,46,abajo__v2.wav,Eddy (Español (México)),abajo,monolito,False,done,885.9,Al Michael.,,True
+2,47,abajo__v0.wav,Paulina,abajo,monolito,True,done,704.0,Abajo.,,True
+2,47,abajo__v0.wav,Paulina,abajo,actual,False,done,601.6,¡Avajo!,1,True
+2,48,mil__v1.wav,Mónica,mil,monolito,True,done,196.4,,,False
+2,48,mil__v1.wav,Mónica,mil,actual,False,done,109.1,,1,False
+2,49,moneda__v1.wav,Mónica,moneda,monolito,True,done,595.7,Moneda,,True
+2,49,moneda__v1.wav,Mónica,moneda,actual,False,done,477.7,moneda,1,True
+2,50,hola__v2.wav,Eddy (Español (México)),hola,actual,True,done,98.3,,1,False
+2,50,hola__v2.wav,Eddy (Español (México)),hola,monolito,False,done,169.2,,,False
+2,51,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,actual,True,done,575.9,más o menos.,1,True
+2,51,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,monolito,False,done,720.7,más o menos.,,True
+2,52,uno__v1.wav,Mónica,uno,actual,True,done,453.1,Una,1,True
+2,52,uno__v1.wav,Mónica,uno,monolito,False,done,541.8,Una,,True
+2,53,moneda__v0.wav,Paulina,moneda,actual,True,done,668.4,¡Muenida!,1,True
+2,53,moneda__v0.wav,Paulina,moneda,monolito,False,done,649.2,Unirá.,,True
+2,54,mano__v0.wav,Paulina,mano,actual,True,done,508.0,mano,1,True
+2,54,mano__v0.wav,Paulina,mano,monolito,False,done,570.4,Mano.,,True
+2,55,mejor__v0.wav,Paulina,mejor,actual,True,done,467.3,mejor.,1,True
+2,55,mejor__v0.wav,Paulina,mejor,monolito,False,done,518.3,mejor.,,True
+2,56,mas_o_menos__v0.wav,Paulina,más o menos,monolito,True,done,178.1,más o menos.,,True
+2,56,mas_o_menos__v0.wav,Paulina,más o menos,actual,False,done,112.6,más o menos.,1,True
+2,57,manana__v1.wav,Mónica,mañana,monolito,True,done,501.2,mañana,,True
+2,57,manana__v1.wav,Mónica,mañana,actual,False,done,450.3,mañana,1,True
+2,58,mesero__v1.wav,Mónica,mesero,actual,True,done,593.7,Me siro.,1,True
+2,58,mesero__v1.wav,Mónica,mesero,monolito,False,done,767.2,Me siro.,,True
+2,59,un_ratito__v1.wav,Mónica,un ratito,monolito,True,done,685.3,Un ratito.,,True
+2,59,un_ratito__v1.wav,Mónica,un ratito,actual,False,done,580.4,Un ratito.,1,True
+3,0,bien__v2.wav,Eddy (Español (México)),bien,actual,True,done,477.3,bien,1,True
+3,0,bien__v2.wav,Eddy (Español (México)),bien,monolito,False,done,560.4,bien.,,True
+3,1,mal__v0.wav,Paulina,mal,monolito,True,done,563.6,Mal,,True
+3,1,mal__v0.wav,Paulina,mal,actual,False,done,451.9,Mal,1,True
+3,2,manzana__v1.wav,Mónica,manzana,actual,True,done,578.0,Manzana.,1,True
+3,2,manzana__v1.wav,Mónica,manzana,monolito,False,done,659.0,Manzana.,,True
+3,3,mejor__v0.wav,Paulina,mejor,actual,True,done,513.5,mejor.,1,True
+3,3,mejor__v0.wav,Paulina,mejor,monolito,False,done,587.0,mejor.,,True
+3,4,arriba__v1.wav,Mónica,arriba,actual,True,done,788.2,arriba,1,True
+3,4,arriba__v1.wav,Mónica,arriba,monolito,False,done,846.0,arriba,,True
+3,5,mil__v0.wav,Paulina,mil,monolito,True,done,646.5,mil,,True
+3,5,mil__v0.wav,Paulina,mil,actual,False,done,599.7,mil,1,True
+3,6,un_ratito__v0.wav,Paulina,un ratito,actual,True,done,597.6,un ratito.,1,True
+3,6,un_ratito__v0.wav,Paulina,un ratito,monolito,False,done,692.0,un ratito.,,True
+3,7,miel__v1.wav,Mónica,miel,actual,True,done,549.3,Mil,1,True
+3,7,miel__v1.wav,Mónica,miel,monolito,False,done,623.8,Miel.,,True
+3,8,cuatro__v0.wav,Paulina,cuatro,monolito,True,done,223.1,,,False
+3,8,cuatro__v0.wav,Paulina,cuatro,actual,False,done,116.8,,1,False
+3,9,abajo__v2.wav,Eddy (Español (México)),abajo,monolito,True,done,912.0,al loco.,,True
+3,9,abajo__v2.wav,Eddy (Español (México)),abajo,actual,False,done,4658.8,"Y ahora la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la otra vez, la",1,True
+3,10,miel__v0.wav,Paulina,miel,monolito,True,done,535.9,miel,,True
+3,10,miel__v0.wav,Paulina,miel,actual,False,done,471.2,miel,1,True
+3,11,mama__v1.wav,Mónica,mamá,actual,True,done,559.9,¡Mama!,1,True
+3,11,mama__v1.wav,Mónica,mamá,monolito,False,done,657.7,¡Mama!,,True
+3,12,un_ratito__v1.wav,Mónica,un ratito,monolito,True,done,622.3,Un ratito.,,True
+3,12,un_ratito__v1.wav,Mónica,un ratito,actual,False,done,577.5,Un ratito.,1,True
+3,13,mil__v2.wav,Eddy (Español (México)),mil,actual,True,done,98.4,,1,False
+3,13,mil__v2.wav,Eddy (Español (México)),mil,monolito,False,done,170.4,,,False
+3,14,manana__v0.wav,Paulina,mañana,monolito,True,done,609.5,Manllana.,,True
+3,14,manana__v0.wav,Paulina,mañana,actual,False,done,555.5,mañana,1,True
+3,15,hola__v2.wav,Eddy (Español (México)),hola,monolito,True,done,161.9,,,False
+3,15,hola__v2.wav,Eddy (Español (México)),hola,actual,False,done,92.6,,1,False
+3,16,manana__v1.wav,Mónica,mañana,actual,True,done,380.6,mañana,1,True
+3,16,manana__v1.wav,Mónica,mañana,monolito,False,done,455.1,mañana,,True
+3,17,mesero__v1.wav,Mónica,mesero,actual,True,done,534.4,Me siro.,1,True
+3,17,mesero__v1.wav,Mónica,mesero,monolito,False,done,585.5,Me siro.,,True
+3,18,mano__v0.wav,Paulina,mano,actual,True,done,723.5,Mano.,1,True
+3,18,mano__v0.wav,Paulina,mano,monolito,False,done,549.9,mano,,True
+3,19,moneda__v2.wav,Eddy (Español (México)),moneda,actual,True,done,601.5,¿Qué pasa?,1,True
+3,19,moneda__v2.wav,Eddy (Español (México)),moneda,monolito,False,done,651.2,moneda,,True
+3,20,uno__v2.wav,Eddy (Español (México)),uno,actual,True,done,95.6,,1,False
+3,20,uno__v2.wav,Eddy (Español (México)),uno,monolito,False,done,161.6,,,False
+3,21,manzana__v0.wav,Paulina,manzana,monolito,True,done,651.2,Mászana.,,True
+3,21,manzana__v0.wav,Paulina,manzana,actual,False,done,605.8,Monsana.,1,True
+3,22,agua__v2.wav,Eddy (Español (México)),agua,monolito,True,done,8069.2,,,False
+3,22,agua__v2.wav,Eddy (Español (México)),agua,actual,False,done,10913.7,"y con la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la verdad, que la",1,True
+3,23,mejor__v2.wav,Eddy (Español (México)),mejor,actual,True,done,484.7,de color.,1,True
+3,23,mejor__v2.wav,Eddy (Español (México)),mejor,monolito,False,done,586.1,de color.,,True
+3,24,uno__v0.wav,Paulina,uno,monolito,True,done,510.4,Una,,True
+3,24,uno__v0.wav,Paulina,uno,actual,False,done,402.1,Una,1,True
+3,25,ocho__v0.wav,Paulina,ocho,monolito,True,done,589.6,Ocho.,,True
+3,25,ocho__v0.wav,Paulina,ocho,actual,False,done,594.6,Ocho.,1,True
+3,26,mal__v2.wav,Eddy (Español (México)),mal,actual,True,done,96.0,,1,False
+3,26,mal__v2.wav,Eddy (Español (México)),mal,monolito,False,done,166.4,,,False
+3,27,hola__v0.wav,Paulina,hola,monolito,True,done,605.1,Hola.,,True
+3,27,hola__v0.wav,Paulina,hola,actual,False,done,476.9,Hola.,1,True
+3,28,cuatro__v2.wav,Eddy (Español (México)),cuatro,monolito,True,done,511.7,4,,True
+3,28,cuatro__v2.wav,Eddy (Español (México)),cuatro,actual,False,done,438.9,4,1,True
+3,29,moneda__v0.wav,Paulina,moneda,actual,True,done,643.1,¿Muenida?,1,True
+3,29,moneda__v0.wav,Paulina,moneda,monolito,False,done,689.4,Mónida.,,True
+3,30,mil__v1.wav,Mónica,mil,actual,True,done,107.9,,1,False
+3,30,mil__v1.wav,Mónica,mil,monolito,False,done,169.6,,,False
+3,31,mesero__v2.wav,Eddy (Español (México)),mesero,actual,True,done,4673.9,"Y en el momento de la casa de la familia, la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia de la familia",1,True
+3,31,mesero__v2.wav,Eddy (Español (México)),mesero,monolito,False,done,647.9,Miseros,,True
+3,32,hola__v1.wav,Mónica,hola,monolito,True,done,150.3,Hola,,True
+3,32,hola__v1.wav,Mónica,hola,actual,False,done,91.6,Hola,1,True
+3,33,agua__v0.wav,Paulina,agua,monolito,True,done,665.1,¡Eggway!,,True
+3,33,agua__v0.wav,Paulina,agua,actual,False,done,662.3,¡Egüe!,1,True
+3,34,ocho__v2.wav,Eddy (Español (México)),ocho,actual,True,done,133.4,,1,False
+3,34,ocho__v2.wav,Eddy (Español (México)),ocho,monolito,False,done,165.3,,,False
+3,35,miel__v2.wav,Eddy (Español (México)),miel,actual,True,done,113.2,,1,False
+3,35,miel__v2.wav,Eddy (Español (México)),miel,monolito,False,done,176.2,,,False
+3,36,mama__v0.wav,Paulina,mamá,actual,True,done,10181.9,no me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me,1,True
+3,36,mama__v0.wav,Paulina,mamá,monolito,False,done,664.1,¡Mama!,,True
+3,37,mama__v2.wav,Eddy (Español (México)),mamá,actual,True,done,105.2,,1,False
+3,37,mama__v2.wav,Eddy (Español (México)),mamá,monolito,False,done,161.7,,,False
+3,38,moneda__v1.wav,Mónica,moneda,actual,True,done,438.2,moneda,1,True
+3,38,moneda__v1.wav,Mónica,moneda,monolito,False,done,587.0,moneda,,True
+3,39,manzana__v2.wav,Eddy (Español (México)),manzana,monolito,True,done,6439.5,,,False
+3,39,manzana__v2.wav,Eddy (Español (México)),manzana,actual,False,done,8866.9,,1,False
+3,40,mesero__v0.wav,Paulina,mesero,actual,True,done,531.1,Mesero,1,True
+3,40,mesero__v0.wav,Paulina,mesero,monolito,False,done,605.3,Mesero,,True
+3,41,abajo__v0.wav,Paulina,abajo,monolito,True,done,666.3,¡Avajo!,,True
+3,41,abajo__v0.wav,Paulina,abajo,actual,False,done,569.7,Abajo.,1,True
+3,42,mano__v2.wav,Eddy (Español (México)),mano,actual,True,done,92.5,,1,False
+3,42,mano__v2.wav,Eddy (Español (México)),mano,monolito,False,done,156.1,,,False
+3,43,un_ratito__v2.wav,Eddy (Español (México)),un ratito,actual,True,done,559.5,un gratito.,1,True
+3,43,un_ratito__v2.wav,Eddy (Español (México)),un ratito,monolito,False,done,593.7,un gratito.,,True
+3,44,ocho__v1.wav,Mónica,ocho,monolito,True,done,578.3,Ocho.,,True
+3,44,ocho__v1.wav,Mónica,ocho,actual,False,done,525.9,ocho,1,True
+3,45,uno__v1.wav,Mónica,uno,monolito,True,done,526.8,Una,,True
+3,45,uno__v1.wav,Mónica,uno,actual,False,done,441.8,Una,1,True
+3,46,arriba__v0.wav,Paulina,arriba,actual,True,done,442.7,arriba.,1,True
+3,46,arriba__v0.wav,Paulina,arriba,monolito,False,done,575.2,arriba.,,True
+3,47,bien__v1.wav,Mónica,bien,monolito,True,done,537.6,Bien.,,True
+3,47,bien__v1.wav,Mónica,bien,actual,False,done,510.0,Bien.,1,True
+3,48,arriba__v2.wav,Eddy (Español (México)),arriba,actual,True,done,639.4,arriba.,1,True
+3,48,arriba__v2.wav,Eddy (Español (México)),arriba,monolito,False,done,523.1,arriba.,,True
+3,49,bien__v0.wav,Paulina,bien,monolito,True,done,534.8,Bien.,,True
+3,49,bien__v0.wav,Paulina,bien,actual,False,done,455.4,bien,1,True
+3,50,abajo__v1.wav,Mónica,abajo,monolito,True,done,735.7,¡Adiós!,,True
+3,50,abajo__v1.wav,Mónica,abajo,actual,False,done,667.0,¡Adiós!,1,True
+3,51,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,monolito,True,done,581.7,por más o menos,,True
+3,51,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,actual,False,done,499.5,más o menos.,1,True
+3,52,mas_o_menos__v1.wav,Mónica,más o menos,monolito,True,done,580.8,más o menos.,,True
+3,52,mas_o_menos__v1.wav,Mónica,más o menos,actual,False,done,518.5,más o menos.,1,True
+3,53,mano__v1.wav,Mónica,mano,actual,True,done,480.3,Mano.,1,True
+3,53,mano__v1.wav,Mónica,mano,monolito,False,done,534.5,Mano.,,True
+3,54,mejor__v1.wav,Mónica,mejor,monolito,True,done,492.7,mejor,,True
+3,54,mejor__v1.wav,Mónica,mejor,actual,False,done,523.9,mejor,1,True
+3,55,manana__v2.wav,Eddy (Español (México)),mañana,actual,True,done,4427.2,para que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda hacer es que el que se pueda,1,True
+3,55,manana__v2.wav,Eddy (Español (México)),mañana,monolito,False,done,616.3,vañada.,,True
+3,56,mas_o_menos__v0.wav,Paulina,más o menos,monolito,True,done,172.1,más o menos.,,True
+3,56,mas_o_menos__v0.wav,Paulina,más o menos,actual,False,done,108.5,más o menos.,1,True
+3,57,agua__v1.wav,Mónica,agua,actual,True,done,520.2,Agua.,1,True
+3,57,agua__v1.wav,Mónica,agua,monolito,False,done,580.2,Agua.,,True
+3,58,mal__v1.wav,Mónica,mal,actual,True,done,563.0,Maldito.,1,True
+3,58,mal__v1.wav,Mónica,mal,monolito,False,done,717.4,Mald...,,True
+3,59,cuatro__v1.wav,Mónica,cuatro,actual,True,done,111.8,,1,False
+3,59,cuatro__v1.wav,Mónica,cuatro,monolito,False,done,171.9,,,False
+4,0,mama__v1.wav,Mónica,mamá,actual,True,done,595.4,¡Mama!,1,True
+4,0,mama__v1.wav,Mónica,mamá,monolito,False,done,668.6,¡Mama!,,True
+4,1,miel__v0.wav,Paulina,miel,monolito,True,done,511.5,miel,,True
+4,1,miel__v0.wav,Paulina,miel,actual,False,done,445.4,Miel.,1,True
+4,2,mil__v2.wav,Eddy (Español (México)),mil,monolito,True,done,159.9,,,False
+4,2,mil__v2.wav,Eddy (Español (México)),mil,actual,False,done,88.5,,1,False
+4,3,cuatro__v2.wav,Eddy (Español (México)),cuatro,actual,True,done,515.1,4,1,True
+4,3,cuatro__v2.wav,Eddy (Español (México)),cuatro,monolito,False,done,548.1,4,,True
+4,4,abajo__v1.wav,Mónica,abajo,monolito,True,done,821.5,¡Adiós!,,True
+4,4,abajo__v1.wav,Mónica,abajo,actual,False,done,656.1,¡Adiós!,1,True
+4,5,un_ratito__v2.wav,Eddy (Español (México)),un ratito,monolito,True,done,727.0,un gratito.,,True
+4,5,un_ratito__v2.wav,Eddy (Español (México)),un ratito,actual,False,done,567.6,un gratito.,1,True
+4,6,mal__v2.wav,Eddy (Español (México)),mal,monolito,True,done,158.4,,,False
+4,6,mal__v2.wav,Eddy (Español (México)),mal,actual,False,done,86.4,,1,False
+4,7,arriba__v1.wav,Mónica,arriba,actual,True,done,543.3,arriba,1,True
+4,7,arriba__v1.wav,Mónica,arriba,monolito,False,done,582.2,arriba,,True
+4,8,mesero__v2.wav,Eddy (Español (México)),mesero,monolito,True,done,7869.3,"en el momento de que no se deshastan, el momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan. El momento de que no se deshastan.",,True
+4,8,mesero__v2.wav,Eddy (Español (México)),mesero,actual,False,done,640.5,un besero.,1,True
+4,9,mas_o_menos__v0.wav,Paulina,más o menos,actual,True,done,86.7,más o menos.,1,True
+4,9,mas_o_menos__v0.wav,Paulina,más o menos,monolito,False,done,153.1,más o menos.,,True
+4,10,uno__v0.wav,Paulina,uno,monolito,True,done,423.1,Una,,True
+4,10,uno__v0.wav,Paulina,uno,actual,False,done,374.5,Una,1,True
+4,11,mama__v0.wav,Paulina,mamá,actual,True,done,5040.7,¡Mama!,1,True
+4,11,mama__v0.wav,Paulina,mamá,monolito,False,done,8894.4,no me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me,,True
+4,12,cuatro__v0.wav,Paulina,cuatro,monolito,True,done,166.4,,,False
+4,12,cuatro__v0.wav,Paulina,cuatro,actual,False,done,102.6,,1,False
+4,13,cuatro__v1.wav,Mónica,cuatro,actual,True,done,98.3,,1,False
+4,13,cuatro__v1.wav,Mónica,cuatro,monolito,False,done,161.9,,,False
+4,14,mesero__v0.wav,Paulina,mesero,actual,True,done,469.8,Mecero.,1,True
+4,14,mesero__v0.wav,Paulina,mesero,monolito,False,done,566.4,Mesero,,True
+4,15,manzana__v2.wav,Eddy (Español (México)),manzana,actual,True,done,6165.2,,1,False
+4,15,manzana__v2.wav,Eddy (Español (México)),manzana,monolito,False,done,6012.0,,,False
+4,16,uno__v2.wav,Eddy (Español (México)),uno,actual,True,done,97.2,,1,False
+4,16,uno__v2.wav,Eddy (Español (México)),uno,monolito,False,done,151.4,,,False
+4,17,mil__v0.wav,Paulina,mil,actual,True,done,452.9,Mil.,1,True
+4,17,mil__v0.wav,Paulina,mil,monolito,False,done,512.2,mil,,True
+4,18,manzana__v0.wav,Paulina,manzana,monolito,True,done,558.8,Máncana.,,True
+4,18,manzana__v0.wav,Paulina,manzana,actual,False,done,502.8,Máncana.,1,True
+4,19,mano__v1.wav,Mónica,mano,actual,True,done,454.6,Mano.,1,True
+4,19,mano__v1.wav,Mónica,mano,monolito,False,done,515.3,Mano.,,True
+4,20,moneda__v0.wav,Paulina,moneda,actual,True,done,482.9,¡Muenida!,1,True
+4,20,moneda__v0.wav,Paulina,moneda,monolito,False,done,632.6,Unirá.,,True
+4,21,mejor__v1.wav,Mónica,mejor,monolito,True,done,400.1,mejor,,True
+4,21,mejor__v1.wav,Mónica,mejor,actual,False,done,352.9,mejor,1,True
+4,22,mal__v1.wav,Mónica,mal,actual,True,done,440.4,Mal.,1,True
+4,22,mal__v1.wav,Mónica,mal,monolito,False,done,519.8,Mal.,,True
+4,23,moneda__v2.wav,Eddy (Español (México)),moneda,actual,True,done,547.9,Monde da.,1,True
+4,23,moneda__v2.wav,Eddy (Español (México)),moneda,monolito,False,done,709.1,de la,,True
+4,24,mesero__v1.wav,Mónica,mesero,actual,True,done,463.5,Me siro.,1,True
+4,24,mesero__v1.wav,Mónica,mesero,monolito,False,done,544.2,Me siro.,,True
+4,25,manzana__v1.wav,Mónica,manzana,monolito,True,done,540.2,Manzana.,,True
+4,25,manzana__v1.wav,Mónica,manzana,actual,False,done,452.3,Mancena,1,True
+4,26,uno__v1.wav,Mónica,uno,actual,True,done,380.1,Una,1,True
+4,26,uno__v1.wav,Mónica,uno,monolito,False,done,421.9,una,,True
+4,27,abajo__v2.wav,Eddy (Español (México)),abajo,monolito,True,done,4208.7,"No, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no",,True
+4,27,abajo__v2.wav,Eddy (Español (México)),abajo,actual,False,done,3976.5,y ahora mismo la otra vez que la verdad es que el momento de que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que la verdad es que,1,True
+4,28,moneda__v1.wav,Mónica,moneda,monolito,True,done,466.1,moneda,,True
+4,28,moneda__v1.wav,Mónica,moneda,actual,False,done,371.5,moneda,1,True
+4,29,un_ratito__v1.wav,Mónica,un ratito,actual,True,done,445.8,Un ratito.,1,True
+4,29,un_ratito__v1.wav,Mónica,un ratito,monolito,False,done,537.2,un ratito.,,True
+4,30,mano__v2.wav,Eddy (Español (México)),mano,actual,True,done,85.3,,1,False
+4,30,mano__v2.wav,Eddy (Español (México)),mano,monolito,False,done,140.2,,,False
+4,31,hola__v1.wav,Mónica,hola,actual,True,done,90.1,Hola,1,True
+4,31,hola__v1.wav,Mónica,hola,monolito,False,done,155.8,Hola,,True
+4,32,abajo__v0.wav,Paulina,abajo,monolito,True,done,600.4,¡Avajo!,,True
+4,32,abajo__v0.wav,Paulina,abajo,actual,False,done,527.7,Abajo.,1,True
+4,33,miel__v1.wav,Mónica,miel,monolito,True,done,490.1,Miel.,,True
+4,33,miel__v1.wav,Mónica,miel,actual,False,done,448.7,Miel.,1,True
+4,34,mano__v0.wav,Paulina,mano,monolito,True,done,482.5,mano,,True
+4,34,mano__v0.wav,Paulina,mano,actual,False,done,413.7,Mano.,1,True
+4,35,bien__v0.wav,Paulina,bien,actual,True,done,384.6,bien,1,True
+4,35,bien__v0.wav,Paulina,bien,monolito,False,done,446.5,bien,,True
+4,36,agua__v2.wav,Eddy (Español (México)),agua,monolito,True,done,1199.9,,,False
+4,36,agua__v2.wav,Eddy (Español (México)),agua,actual,False,done,1185.7,,1,False
+4,37,hola__v0.wav,Paulina,hola,monolito,True,done,436.4,Hola.,,True
+4,37,hola__v0.wav,Paulina,hola,actual,False,done,373.6,Hola.,1,True
+4,38,mal__v0.wav,Paulina,mal,monolito,True,done,417.3,Mal,,True
+4,38,mal__v0.wav,Paulina,mal,actual,False,done,326.3,Mal,1,True
+4,39,ocho__v2.wav,Eddy (Español (México)),ocho,actual,True,done,84.0,,1,False
+4,39,ocho__v2.wav,Eddy (Español (México)),ocho,monolito,False,done,148.2,,,False
+4,40,arriba__v0.wav,Paulina,arriba,actual,True,done,377.5,arriba.,1,True
+4,40,arriba__v0.wav,Paulina,arriba,monolito,False,done,455.0,arriba.,,True
+4,41,agua__v1.wav,Mónica,agua,actual,True,done,402.6,Agua.,1,True
+4,41,agua__v1.wav,Mónica,agua,monolito,False,done,479.9,Agua.,,True
+4,42,miel__v2.wav,Eddy (Español (México)),miel,actual,True,done,82.7,,1,False
+4,42,miel__v2.wav,Eddy (Español (México)),miel,monolito,False,done,140.3,,,False
+4,43,mejor__v0.wav,Paulina,mejor,monolito,True,done,441.4,mejor.,,True
+4,43,mejor__v0.wav,Paulina,mejor,actual,False,done,382.0,mejor.,1,True
+4,44,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,actual,True,done,431.8,por más o menos,1,True
+4,44,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,monolito,False,done,500.4,por más o menos,,True
+4,45,agua__v0.wav,Paulina,agua,monolito,True,done,562.4,Agüe.,,True
+4,45,agua__v0.wav,Paulina,agua,actual,False,done,500.6,¡Egüe!,1,True
+4,46,bien__v2.wav,Eddy (Español (México)),bien,monolito,True,done,432.0,bien.,,True
+4,46,bien__v2.wav,Eddy (Español (México)),bien,actual,False,done,359.2,bien.,1,True
+4,47,bien__v1.wav,Mónica,bien,actual,True,done,388.2,bien,1,True
+4,47,bien__v1.wav,Mónica,bien,monolito,False,done,430.3,Bien.,,True
+4,48,un_ratito__v0.wav,Paulina,un ratito,monolito,True,done,518.3,un ratito.,,True
+4,48,un_ratito__v0.wav,Paulina,un ratito,actual,False,done,454.1,un ratito.,1,True
+4,49,mejor__v2.wav,Eddy (Español (México)),mejor,actual,True,done,403.4,de color.,1,True
+4,49,mejor__v2.wav,Eddy (Español (México)),mejor,monolito,False,done,533.2,de color.,,True
+4,50,ocho__v0.wav,Paulina,ocho,monolito,True,done,602.4,Ocho.,,True
+4,50,ocho__v0.wav,Paulina,ocho,actual,False,done,469.8,Ocho.,1,True
+4,51,hola__v2.wav,Eddy (Español (México)),hola,monolito,True,done,134.1,,,False
+4,51,hola__v2.wav,Eddy (Español (México)),hola,actual,False,done,80.4,,1,False
+4,52,ocho__v1.wav,Mónica,ocho,actual,True,done,418.2,ocho,1,True
+4,52,ocho__v1.wav,Mónica,ocho,monolito,False,done,494.4,ocho,,True
+4,53,mama__v2.wav,Eddy (Español (México)),mamá,actual,True,done,90.2,,1,False
+4,53,mama__v2.wav,Eddy (Español (México)),mamá,monolito,False,done,147.6,,,False
+4,54,arriba__v2.wav,Eddy (Español (México)),arriba,monolito,True,done,3585.4,¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡,,True
+4,54,arriba__v2.wav,Eddy (Español (México)),arriba,actual,False,done,392.6,arriba.,1,True
+4,55,mas_o_menos__v1.wav,Mónica,más o menos,monolito,True,done,517.8,más o menos.,,True
+4,55,mas_o_menos__v1.wav,Mónica,más o menos,actual,False,done,436.5,más o menos.,1,True
+4,56,mil__v1.wav,Mónica,mil,actual,True,done,81.3,,1,False
+4,56,mil__v1.wav,Mónica,mil,monolito,False,done,143.2,,,False
+4,57,manana__v2.wav,Eddy (Español (México)),mañana,monolito,True,done,517.4,vanyana.,,True
+4,57,manana__v2.wav,Eddy (Español (México)),mañana,actual,False,done,451.6,vayan.,1,True
+4,58,manana__v0.wav,Paulina,mañana,actual,True,done,456.1,Manllana.,1,True
+4,58,manana__v0.wav,Paulina,mañana,monolito,False,done,518.8,mañana,,True
+4,59,manana__v1.wav,Mónica,mañana,actual,True,done,353.7,mañana,1,True
+4,59,manana__v1.wav,Mónica,mañana,monolito,False,done,451.2,mañana,,True
+5,0,uno__v0.wav,Paulina,uno,monolito,True,done,396.7,Una,,True
+5,0,uno__v0.wav,Paulina,uno,actual,False,done,330.3,Una,1,True
+5,1,mal__v2.wav,Eddy (Español (México)),mal,actual,True,done,78.6,,1,False
+5,1,mal__v2.wav,Eddy (Español (México)),mal,monolito,False,done,146.2,,,False
+5,2,mejor__v2.wav,Eddy (Español (México)),mejor,monolito,True,done,473.5,de color.,,True
+5,2,mejor__v2.wav,Eddy (Español (México)),mejor,actual,False,done,458.0,de color.,1,True
+5,3,manzana__v1.wav,Mónica,manzana,monolito,True,done,529.4,Manzana.,,True
+5,3,manzana__v1.wav,Mónica,manzana,actual,False,done,447.8,Manchana.,1,True
+5,4,mil__v2.wav,Eddy (Español (México)),mil,monolito,True,done,140.9,,,False
+5,4,mil__v2.wav,Eddy (Español (México)),mil,actual,False,done,80.0,,1,False
+5,5,hola__v0.wav,Paulina,hola,actual,True,done,408.3,Hola.,1,True
+5,5,hola__v0.wav,Paulina,hola,monolito,False,done,471.8,Hola.,,True
+5,6,miel__v2.wav,Eddy (Español (México)),miel,monolito,True,done,139.5,,,False
+5,6,miel__v2.wav,Eddy (Español (México)),miel,actual,False,done,82.3,,1,False
+5,7,mano__v2.wav,Eddy (Español (México)),mano,monolito,True,done,147.1,,,False
+5,7,mano__v2.wav,Eddy (Español (México)),mano,actual,False,done,92.5,,1,False
+5,8,arriba__v0.wav,Paulina,arriba,monolito,True,done,496.4,arriba.,,True
+5,8,arriba__v0.wav,Paulina,arriba,actual,False,done,397.5,arriba,1,True
+5,9,ocho__v1.wav,Mónica,ocho,monolito,True,done,484.1,Ocho.,,True
+5,9,ocho__v1.wav,Mónica,ocho,actual,False,done,420.3,Ocho.,1,True
+5,10,abajo__v0.wav,Paulina,abajo,actual,True,done,544.2,Abajo.,1,True
+5,10,abajo__v0.wav,Paulina,abajo,monolito,False,done,534.1,Abajo.,,True
+5,11,mesero__v2.wav,Eddy (Español (México)),mesero,monolito,True,done,715.3,del mesero.,,True
+5,11,mesero__v2.wav,Eddy (Español (México)),mesero,actual,False,done,5155.6,el besero.,1,True
+5,12,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,monolito,True,done,506.1,más o menos.,,True
+5,12,mas_o_menos__v2.wav,Eddy (Español (México)),más o menos,actual,False,done,462.1,por más o menos,1,True
+5,13,abajo__v2.wav,Eddy (Español (México)),abajo,actual,True,done,703.2,¡Adiós!,1,True
+5,13,abajo__v2.wav,Eddy (Español (México)),abajo,monolito,False,done,3732.0,y a la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte de la parte,,True
+5,14,mano__v1.wav,Mónica,mano,actual,True,done,436.7,Manu.,1,True
+5,14,mano__v1.wav,Mónica,mano,monolito,False,done,458.5,Mano.,,True
+5,15,bien__v2.wav,Eddy (Español (México)),bien,monolito,True,done,471.2,bien.,,True
+5,15,bien__v2.wav,Eddy (Español (México)),bien,actual,False,done,369.2,bien.,1,True
+5,16,mesero__v0.wav,Paulina,mesero,actual,True,done,435.1,Mecero.,1,True
+5,16,mesero__v0.wav,Paulina,mesero,monolito,False,done,513.7,Mecero.,,True
+5,17,mejor__v1.wav,Mónica,mejor,monolito,True,done,455.3,mejor,,True
+5,17,mejor__v1.wav,Mónica,mejor,actual,False,done,335.0,mejor,1,True
+5,18,mano__v0.wav,Paulina,mano,monolito,True,done,470.1,Mano.,,True
+5,18,mano__v0.wav,Paulina,mano,actual,False,done,423.7,Mano.,1,True
+5,19,bien__v0.wav,Paulina,bien,monolito,True,done,450.6,Bien.,,True
+5,19,bien__v0.wav,Paulina,bien,actual,False,done,375.9,Bien.,1,True
+5,20,moneda__v0.wav,Paulina,moneda,actual,True,done,544.1,¡Muenida!,1,True
+5,20,moneda__v0.wav,Paulina,moneda,monolito,False,done,597.7,Monida,,True
+5,21,manzana__v2.wav,Eddy (Español (México)),manzana,actual,True,done,5641.3,,1,False
+5,21,manzana__v2.wav,Eddy (Español (México)),manzana,monolito,False,done,8809.1,con la misma forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma de la forma,,True
+5,22,ocho__v0.wav,Paulina,ocho,actual,True,done,507.9,Ocho.,1,True
+5,22,ocho__v0.wav,Paulina,ocho,monolito,False,done,554.6,Ocho.,,True
+5,23,mil__v1.wav,Mónica,mil,actual,True,done,84.0,,1,False
+5,23,mil__v1.wav,Mónica,mil,monolito,False,done,146.5,,,False
+5,24,arriba__v1.wav,Mónica,arriba,actual,True,done,447.4,arriba,1,True
+5,24,arriba__v1.wav,Mónica,arriba,monolito,False,done,515.6,arriba,,True
+5,25,un_ratito__v1.wav,Mónica,un ratito,monolito,True,done,511.6,Un ratito.,,True
+5,25,un_ratito__v1.wav,Mónica,un ratito,actual,False,done,460.9,Un ratito.,1,True
+5,26,mal__v0.wav,Paulina,mal,actual,True,done,329.0,Mal,1,True
+5,26,mal__v0.wav,Paulina,mal,monolito,False,done,401.1,Mal,,True
+5,27,arriba__v2.wav,Eddy (Español (México)),arriba,actual,True,done,462.2,arriba.,1,True
+5,27,arriba__v2.wav,Eddy (Español (México)),arriba,monolito,False,done,504.1,arriba.,,True
+5,28,agua__v2.wav,Eddy (Español (México)),agua,monolito,True,done,6391.6,,,False
+5,28,agua__v2.wav,Eddy (Español (México)),agua,actual,False,done,8553.9,,1,False
+5,29,mejor__v0.wav,Paulina,mejor,monolito,True,done,497.2,mejor.,,True
+5,29,mejor__v0.wav,Paulina,mejor,actual,False,done,410.6,mejor.,1,True
+5,30,mesero__v1.wav,Mónica,mesero,actual,True,done,506.3,Me siro.,1,True
+5,30,mesero__v1.wav,Mónica,mesero,monolito,False,done,589.4,Me siro.,,True
+5,31,mas_o_menos__v0.wav,Paulina,más o menos,actual,True,done,93.8,más o menos.,1,True
+5,31,mas_o_menos__v0.wav,Paulina,más o menos,monolito,False,done,160.0,más o menos.,,True
+5,32,miel__v0.wav,Paulina,miel,actual,True,done,478.3,Miel.,1,True
+5,32,miel__v0.wav,Paulina,miel,monolito,False,done,526.1,miel,,True
+5,33,manana__v0.wav,Paulina,mañana,monolito,True,done,543.5,mañana,,True
+5,33,manana__v0.wav,Paulina,mañana,actual,False,done,462.4,mañana,1,True
+5,34,manana__v2.wav,Eddy (Español (México)),mañana,monolito,True,done,540.4,vanyana.,,True
+5,34,manana__v2.wav,Eddy (Español (México)),mañana,actual,False,done,4060.2,que se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con la cual se deshijó con,1,True
+5,35,bien__v1.wav,Mónica,bien,actual,True,done,383.2,Bien.,1,True
+5,35,bien__v1.wav,Mónica,bien,monolito,False,done,454.2,Bien.,,True
+5,36,agua__v0.wav,Paulina,agua,monolito,True,done,657.5,¡Egüe!,,True
+5,36,agua__v0.wav,Paulina,agua,actual,False,done,527.2,¡Egüe!,1,True
+5,37,cuatro__v2.wav,Eddy (Español (México)),cuatro,actual,True,done,380.1,4,1,True
+5,37,cuatro__v2.wav,Eddy (Español (México)),cuatro,monolito,False,done,502.3,4,,True
+5,38,ocho__v2.wav,Eddy (Español (México)),ocho,monolito,True,done,154.1,,,False
+5,38,ocho__v2.wav,Eddy (Español (México)),ocho,actual,False,done,93.9,,1,False
+5,39,moneda__v1.wav,Mónica,moneda,actual,True,done,423.4,moneda,1,True
+5,39,moneda__v1.wav,Mónica,moneda,monolito,False,done,521.7,moneda,,True
+5,40,mama__v0.wav,Paulina,mamá,monolito,True,done,5847.2,¡Mama!,,True
+5,40,mama__v0.wav,Paulina,mamá,actual,False,done,8425.0,No me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me me,1,True
+5,41,un_ratito__v0.wav,Paulina,un ratito,actual,True,done,486.0,un ratito.,1,True
+5,41,un_ratito__v0.wav,Paulina,un ratito,monolito,False,done,583.3,un ratito.,,True
+5,42,agua__v1.wav,Mónica,agua,actual,True,done,474.6,Agua.,1,True
+5,42,agua__v1.wav,Mónica,agua,monolito,False,done,529.3,Agua.,,True
+5,43,hola__v1.wav,Mónica,hola,monolito,True,done,141.3,Hola,,True
+5,43,hola__v1.wav,Mónica,hola,actual,False,done,84.9,Hola,1,True
+5,44,un_ratito__v2.wav,Eddy (Español (México)),un ratito,actual,True,done,515.4,un pratito.,1,True
+5,44,un_ratito__v2.wav,Eddy (Español (México)),un ratito,monolito,False,done,562.7,un gratito.,,True
+5,45,manzana__v0.wav,Paulina,manzana,monolito,True,done,550.5,Mansana,,True
+5,45,manzana__v0.wav,Paulina,manzana,actual,False,done,485.0,Mansana,1,True
+5,46,cuatro__v1.wav,Mónica,cuatro,monolito,True,done,143.2,,,False
+5,46,cuatro__v1.wav,Mónica,cuatro,actual,False,done,82.1,,1,False
+5,47,cuatro__v0.wav,Paulina,cuatro,monolito,True,done,159.5,,,False
+5,47,cuatro__v0.wav,Paulina,cuatro,actual,False,done,97.2,,1,False
+5,48,mama__v2.wav,Eddy (Español (México)),mamá,monolito,True,done,179.5,,,False
+5,48,mama__v2.wav,Eddy (Español (México)),mamá,actual,False,done,120.3,,1,False
+5,49,mal__v1.wav,Mónica,mal,actual,True,done,498.2,Mal.,1,True
+5,49,mal__v1.wav,Mónica,mal,monolito,False,done,549.6,Maldito.,,True
+5,50,mama__v1.wav,Mónica,mamá,actual,True,done,498.9,¡Mama!,1,True
+5,50,mama__v1.wav,Mónica,mamá,monolito,False,done,550.4,¡Mama!,,True
+5,51,mil__v0.wav,Paulina,mil,monolito,True,done,508.2,mil,,True
+5,51,mil__v0.wav,Paulina,mil,actual,False,done,421.1,mil,1,True
+5,52,hola__v2.wav,Eddy (Español (México)),hola,monolito,True,done,144.2,,,False
+5,52,hola__v2.wav,Eddy (Español (México)),hola,actual,False,done,78.9,,1,False
+5,53,miel__v1.wav,Mónica,miel,actual,True,done,446.9,Mil,1,True
+5,53,miel__v1.wav,Mónica,miel,monolito,False,done,499.9,Mil,,True
+5,54,manana__v1.wav,Mónica,mañana,actual,True,done,375.0,mañana,1,True
+5,54,manana__v1.wav,Mónica,mañana,monolito,False,done,431.6,mañana,,True
+5,55,mas_o_menos__v1.wav,Mónica,más o menos,actual,True,done,477.0,más o menos.,1,True
+5,55,mas_o_menos__v1.wav,Mónica,más o menos,monolito,False,done,581.9,más o menos.,,True
+5,56,abajo__v1.wav,Mónica,abajo,actual,True,done,545.0,¡Adiós!,1,True
+5,56,abajo__v1.wav,Mónica,abajo,monolito,False,done,632.4,"A ver, todo.",,True
+5,57,moneda__v2.wav,Eddy (Español (México)),moneda,actual,True,done,617.9,no me den.,1,True
+5,57,moneda__v2.wav,Eddy (Español (México)),moneda,monolito,False,done,645.1,Monde da.,,True
+5,58,uno__v2.wav,Eddy (Español (México)),uno,monolito,True,done,155.5,,,False
+5,58,uno__v2.wav,Eddy (Español (México)),uno,actual,False,done,95.9,,1,False
+5,59,uno__v1.wav,Mónica,uno,actual,True,done,407.1,una,1,True
+5,59,uno__v1.wav,Mónica,uno,monolito,False,done,410.6,Una,,True

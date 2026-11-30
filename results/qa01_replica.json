@@ -8,7 +8,8 @@
     "docker": "28.1.1",
     "git_commit": "4b59154",
     "git_dirty": false,
-    "stt_provider": "echo"
+    "stt_provider": "kichwa",
+    "stt_provider_correccion": "Corregido el 2026-11-19: el instrumento registró 'echo' porque leía STT_PROVIDER del contenedor de reconocimiento, detenido durante la medición; el STT medido corría fuera de contenedores con el proveedor 'kichwa' (código de la arquitectura actual). Instrumento corregido en dc7a17f (RSP_STT_PROVIDER). Ver results/CORRECCIONES.md."
   },
   "label": "replica",
   "reps": 5,

@@ -1,0 +1,828 @@
+
+==== 1a. QA-06 en el monolito con el reconocimiento aparte: reinicio abrupto y corte de 16 s
+ monolith  Built
+ stt  Built
+ Network rspmono_rsp  Creating
+ Network rspmono_rsp  Created
+ Network rspmono_mono-data  Creating
+ Network rspmono_mono-data  Created
+ Container rspmono-nats-1  Creating
+ Container rspmono-mono-db-1  Creating
+ Container rspmono-nats-1  Created
+ Container rspmono-stt-1  Creating
+ Container rspmono-mono-db-1  Created
+ Container rspmono-monolith-1  Creating
+ Container rspmono-stt-1  Created
+ Container rspmono-monolith-1  Created
+ Container rspmono-nats-1  Starting
+ Container rspmono-mono-db-1  Starting
+ Container rspmono-mono-db-1  Started
+ Container rspmono-nats-1  Started
+ Container rspmono-nats-1  Waiting
+ Container rspmono-nats-1  Waiting
+ Container rspmono-mono-db-1  Waiting
+ Container rspmono-nats-1  Healthy
+ Container rspmono-nats-1  Healthy
+ Container rspmono-stt-1  Starting
+ Container rspmono-mono-db-1  Healthy
+ Container rspmono-monolith-1  Starting
+ Container rspmono-stt-1  Started
+ Container rspmono-monolith-1  Started
+ Container rspmono-mono-db-1  Waiting
+ Container rspmono-stt-1  Waiting
+ Container rspmono-nats-1  Waiting
+ Container rspmono-monolith-1  Waiting
+ Container rspmono-mono-db-1  Healthy
+ Container rspmono-nats-1  Healthy
+ Container rspmono-monolith-1  Healthy
+ Container rspmono-stt-1  Healthy
+ }
+}
+→ results/qa06_availability_monolito_crash.json + .csv (255 filas)
+ }
+}
+→ results/qa06_availability_monolito_outage.json + .csv (310 filas)
+
+==== 1b. QA-06 en el monolito puro: el reconocimiento dentro del proceso
+ Container rspmono-mono-db-1  Running
+ Container rspmono-nats-1  Running
+ Container rspmono-monolith-1  Recreate
+ Container rspmono-monolith-1  Recreated
+ Container rspmono-nats-1  Waiting
+ Container rspmono-mono-db-1  Waiting
+ Container rspmono-nats-1  Healthy
+ Container rspmono-mono-db-1  Healthy
+ Container rspmono-monolith-1  Starting
+ Container rspmono-monolith-1  Started
+ Container rspmono-nats-1  Waiting
+ Container rspmono-monolith-1  Waiting
+ Container rspmono-mono-db-1  Waiting
+ Container rspmono-mono-db-1  Healthy
+ Container rspmono-nats-1  Healthy
+ Container rspmono-monolith-1  Healthy
+ Container rspmono-stt-1  Stopping
+ Container rspmono-stt-1  Stopped
+ }
+}
+→ results/qa06_availability_monolito_puro_crash.json + .csv (259 filas)
+ Container rspmono-stt-1  Stopping
+ Container rspmono-monolith-1  Stopping
+ Container rspmono-stt-1  Stopped
+ Container rspmono-stt-1  Removing
+ Container rspmono-stt-1  Removed
+ Container rspmono-monolith-1  Stopped
+ Container rspmono-monolith-1  Removing
+ Container rspmono-monolith-1  Removed
+ Container rspmono-nats-1  Stopping
+ Container rspmono-mono-db-1  Stopping
+ Container rspmono-nats-1  Stopped
+ Container rspmono-nats-1  Removing
+ Container rspmono-mono-db-1  Stopped
+ Container rspmono-mono-db-1  Removing
+ Container rspmono-nats-1  Removed
+ Container rspmono-mono-db-1  Removed
+ Network rspmono_rsp  Removing
+ Network rspmono_mono-data  Removing
+ Network rspmono_rsp  Removed
+ Network rspmono_mono-data  Removed
+
+==== 2. QA-01 con el mismo código de reconocimiento: monolito y microservicios frente a la actual
+ monolith  Built
+ Network rspmono_mono-data  Creating
+ Network rspmono_mono-data  Created
+ Network rspmono_rsp  Creating
+ Network rspmono_rsp  Created
+ Container rspmono-nats-1  Creating
+ Container rspmono-mono-db-1  Creating
+ Container rspmono-nats-1  Created
+ Container rspmono-mono-db-1  Created
+ Container rspmono-monolith-1  Creating
+ Container rspmono-monolith-1  Created
+ Container rspmono-nats-1  Starting
+ Container rspmono-mono-db-1  Starting
+ Container rspmono-mono-db-1  Started
+ Container rspmono-nats-1  Started
+ Container rspmono-nats-1  Waiting
+ Container rspmono-mono-db-1  Waiting
+ Container rspmono-mono-db-1  Healthy
+ Container rspmono-nats-1  Healthy
+ Container rspmono-monolith-1  Starting
+ Container rspmono-monolith-1  Started
+ Container rspmono-mono-db-1  Waiting
+ Container rspmono-nats-1  Waiting
+ Container rspmono-monolith-1  Waiting
+ Container rspmono-mono-db-1  Healthy
+ Container rspmono-nats-1  Healthy
+ Container rspmono-monolith-1  Healthy
+   "p95": 2013.0699999999579,
+   "sd": 1603.5593170658692,
+   "min": 141.3,
+   "max": 11948.3
+  }
+ }
+}
+→ results/qa01_replica_monolito.json + .csv (600 filas)
+ Container rspmono-monolith-1  Stopping
+ Container rspmono-monolith-1  Stopped
+ Container rspmono-monolith-1  Removing
+ Container rspmono-monolith-1  Removed
+ Container rspmono-nats-1  Stopping
+ Container rspmono-mono-db-1  Stopping
+ Container rspmono-mono-db-1  Stopped
+ Container rspmono-mono-db-1  Removing
+ Container rspmono-nats-1  Stopped
+ Container rspmono-nats-1  Removing
+ Container rspmono-mono-db-1  Removed
+ Container rspmono-nats-1  Removed
+ Network rspmono_rsp  Removing
+ Network rspmono_mono-data  Removing
+ Network rspmono_rsp  Removed
+ Network rspmono_mono-data  Removed
+ actuator-control  Built
+ auth  Built
+ gateway  Built
+ nlp  Built
+ sign-translation  Built
+ stt  Built
+ telemetry  Built
+ voice-capture  Built
+ Network robot-signs-platform_nlp-data  Creating
+ Network robot-signs-platform_nlp-data  Created
+ Network robot-signs-platform_auth-data  Creating
+ Network robot-signs-platform_auth-data  Created
+ Network robot-signs-platform_actuator-data  Creating
+ Network robot-signs-platform_actuator-data  Created
+ Network robot-signs-platform_signs-data  Creating
+ Network robot-signs-platform_signs-data  Created
+ Network robot-signs-platform_telemetry-data  Creating
+ Network robot-signs-platform_telemetry-data  Created
+ Network rsp-network  Creating
+ Network rsp-network  Created
+ Container robot-signs-platform-auth-db-1  Creating
+ Container robot-signs-platform-prometheus-1  Creating
+ Container robot-signs-platform-actuator-db-1  Creating
+ Container robot-signs-platform-signs-db-1  Creating
+ Container robot-signs-platform-nats-1  Creating
+ Container robot-signs-platform-nlp-db-1  Creating
+ Container robot-signs-platform-telemetry-db-1  Creating
+ Container robot-signs-platform-nats-1  Created
+ Container robot-signs-platform-voice-capture-1  Creating
+ Container robot-signs-platform-stt-1  Creating
+ Container robot-signs-platform-gateway-1  Creating
+ Container robot-signs-platform-signs-db-1  Created
+ Container robot-signs-platform-sign-translation-1  Creating
+ Container robot-signs-platform-telemetry-db-1  Created
+ Container robot-signs-platform-telemetry-1  Creating
+ Container robot-signs-platform-prometheus-1  Created
+ Container robot-signs-platform-grafana-1  Creating
+ Container robot-signs-platform-auth-db-1  Created
+ Container robot-signs-platform-auth-1  Creating
+ Container robot-signs-platform-nlp-db-1  Created
+ Container robot-signs-platform-nlp-1  Creating
+ Container robot-signs-platform-actuator-db-1  Created
+ Container robot-signs-platform-actuator-control-1  Creating
+ Container robot-signs-platform-sign-translation-1  Created
+ Container robot-signs-platform-voice-capture-1  Created
+ Container robot-signs-platform-gateway-1  Created
+ Container robot-signs-platform-grafana-1  Created
+ Container robot-signs-platform-telemetry-1  Created
+ Container robot-signs-platform-stt-1  Created
+ Container robot-signs-platform-auth-1  Created
+ Container robot-signs-platform-nlp-1  Created
+ Container robot-signs-platform-actuator-control-1  Created
+ Container robot-signs-platform-actuator-db-1  Starting
+ Container robot-signs-platform-nats-1  Starting
+ Container robot-signs-platform-auth-db-1  Starting
+ Container robot-signs-platform-telemetry-db-1  Starting
+ Container robot-signs-platform-nlp-db-1  Starting
+ Container robot-signs-platform-prometheus-1  Starting
+ Container robot-signs-platform-signs-db-1  Starting
+ Container robot-signs-platform-signs-db-1  Started
+ Container robot-signs-platform-telemetry-db-1  Started
+ Container robot-signs-platform-actuator-db-1  Started
+ Container robot-signs-platform-nlp-db-1  Started
+ Container robot-signs-platform-nats-1  Started
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nlp-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-telemetry-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-signs-db-1  Waiting
+ Container robot-signs-platform-actuator-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-auth-db-1  Started
+ Container robot-signs-platform-auth-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-prometheus-1  Started
+ Container robot-signs-platform-grafana-1  Starting
+ Container robot-signs-platform-grafana-1  Started
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-voice-capture-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-stt-1  Starting
+ Container robot-signs-platform-signs-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nlp-db-1  Healthy
+ Container robot-signs-platform-nlp-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-telemetry-db-1  Healthy
+ Container robot-signs-platform-telemetry-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-sign-translation-1  Starting
+ Container robot-signs-platform-actuator-db-1  Healthy
+ Container robot-signs-platform-actuator-control-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-gateway-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-auth-db-1  Healthy
+ Container robot-signs-platform-auth-1  Starting
+ Container robot-signs-platform-gateway-1  Started
+ Container robot-signs-platform-voice-capture-1  Started
+ Container robot-signs-platform-stt-1  Started
+ Container robot-signs-platform-actuator-control-1  Started
+ Container robot-signs-platform-auth-1  Started
+ Container robot-signs-platform-telemetry-1  Started
+ Container robot-signs-platform-sign-translation-1  Started
+ Container robot-signs-platform-nlp-1  Started
+ Container robot-signs-platform-telemetry-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-gateway-1  Waiting
+ Container robot-signs-platform-sign-translation-1  Waiting
+ Container robot-signs-platform-grafana-1  Waiting
+ Container robot-signs-platform-prometheus-1  Waiting
+ Container robot-signs-platform-nlp-db-1  Waiting
+ Container robot-signs-platform-stt-1  Waiting
+ Container robot-signs-platform-voice-capture-1  Waiting
+ Container robot-signs-platform-telemetry-1  Waiting
+ Container robot-signs-platform-actuator-control-1  Waiting
+ Container robot-signs-platform-auth-db-1  Waiting
+ Container robot-signs-platform-nlp-1  Waiting
+ Container robot-signs-platform-signs-db-1  Waiting
+ Container robot-signs-platform-auth-1  Waiting
+ Container robot-signs-platform-actuator-db-1  Waiting
+ Container robot-signs-platform-signs-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nlp-db-1  Healthy
+ Container robot-signs-platform-auth-db-1  Healthy
+ Container robot-signs-platform-prometheus-1  Healthy
+ Container robot-signs-platform-actuator-db-1  Healthy
+ Container robot-signs-platform-grafana-1  Healthy
+ Container robot-signs-platform-telemetry-db-1  Healthy
+ Container robot-signs-platform-auth-1  Healthy
+ Container robot-signs-platform-actuator-control-1  Healthy
+ Container robot-signs-platform-gateway-1  Healthy
+ Container robot-signs-platform-voice-capture-1  Healthy
+ Container robot-signs-platform-sign-translation-1  Healthy
+ Container robot-signs-platform-telemetry-1  Healthy
+ Container robot-signs-platform-stt-1  Healthy
+ Container robot-signs-platform-nlp-1  Healthy
+ Container robot-signs-platform-stt-1  Stopping
+ Container robot-signs-platform-stt-1  Stopped
+scripts/run_revision_experiments.sh: line 51: 15692 Terminated: 15          NATS_URL=nats://127.0.0.1:4222 STT_PROVIDER=kichwa KICHWA_CONFIG_PATH=$CFG BUS_DURABLE_SUBJECTS=voice.audio.chunk BUS_DURABLE_MAX_AGE_S=30 PYTHONPATH=$WORK/stt:$ROOT/libs:$WORK/legacy "$LEGACY_VENV/bin/uvicorn" rspstt.main:app --host 127.0.0.1 --port 8095 > "$WORK/stt.log" 2>&1
+   "p95": 899.844999999972,
+   "sd": 1392.7877822913995,
+   "min": 132.5,
+   "max": 9154.8
+  }
+ }
+}
+→ results/qa01_replica_microservicios_r2.json + .csv (600 filas)
+{
+ "frente_a_actual": {
+  "monolito": {
+   "archivos": 47,
+   "efecto_mediana_ms": 64.20000000000002,
+   "ic95_ms": [
+    54.0,
+    74.19999999999993
+   ],
+   "ic90_ms": [
+    54.10000000000002,
+    71.59999999999997
+   ],
+   "wilcoxon_p": 1.1816708720857605e-05,
+   "equivalente_tost_200": true
+  },
+  "microservicios": {
+   "archivos": 47,
+   "efecto_mediana_ms": 58.700000000000045,
+   "ic95_ms": [
+    54.900000000000034,
+    67.10000000000002
+   ],
+   "ic90_ms": [
+    56.30000000000001,
+    67.10000000000002
+   ],
+   "wilcoxon_p": 4.215045274841618e-08,
+   "equivalente_tost_200": true
+  }
+ },
+ "por_sistema": {
+  "monolito:actual": {
+   "validas": 237,
+   "mediana_ms": 513.2,
+   "p90_ms": 691.82,
+   "p95_ms": 4661.82
+  },
+  "monolito:monolito": {
+   "validas": 238,
+   "mediana_ms": 575.05,
+   "p90_ms": 748.7800000000001,
+   "p95_ms": 2013.0699999999579
+  },
+  "microservicios:actual": {
+   "validas": 238,
+   "mediana_ms": 436.65,
+   "p90_ms": 558.44,
+   "p95_ms": 3553.1399999999994
+  },
+  "microservicios:propuesta": {
+   "validas": 238,
+   "mediana_ms": 501.6,
+   "p90_ms": 623.23,
+   "p95_ms": 899.844999999972
+  }
+ },
+ "monolito_menos_microservicios": {
+  "archivos": 47,
+  "efecto_mediana_ms": 81.09999999999997,
+  "ic95_ms": [
+   72.19999999999993,
+   92.0
+  ],
+  "ic90_ms": [
+   76.70000000000005,
+   92.0
+  ],
+  "wilcoxon_p": 3.091003009103588e-10,
+  "equivalente_tost_200": true
+ }
+}
+
+==== 3. QA-01 con voz en un equipo de borde emulado: 4 núcleos compartidos
+ actuator-control  Built
+ auth  Built
+ gateway  Built
+ nlp  Built
+ sign-translation  Built
+ stt  Built
+ telemetry  Built
+ voice-capture  Built
+ Network rsp-network  Creating
+ Network rsp-network  Created
+ Network robot-signs-platform_auth-data  Creating
+ Network robot-signs-platform_auth-data  Created
+ Network robot-signs-platform_nlp-data  Creating
+ Network robot-signs-platform_nlp-data  Created
+ Network robot-signs-platform_signs-data  Creating
+ Network robot-signs-platform_signs-data  Created
+ Network robot-signs-platform_actuator-data  Creating
+ Network robot-signs-platform_actuator-data  Created
+ Network robot-signs-platform_telemetry-data  Creating
+ Network robot-signs-platform_telemetry-data  Created
+ Container robot-signs-platform-prometheus-1  Creating
+ Container robot-signs-platform-actuator-db-1  Creating
+ Container robot-signs-platform-telemetry-db-1  Creating
+ Container robot-signs-platform-signs-db-1  Creating
+ Container robot-signs-platform-nats-1  Creating
+ Container robot-signs-platform-nlp-db-1  Creating
+ Container robot-signs-platform-auth-db-1  Creating
+ Container robot-signs-platform-nats-1  Created
+ Container robot-signs-platform-voice-capture-1  Creating
+ Container robot-signs-platform-gateway-1  Creating
+ Container robot-signs-platform-stt-1  Creating
+ Container robot-signs-platform-nlp-db-1  Created
+ Container robot-signs-platform-nlp-1  Creating
+ Container robot-signs-platform-prometheus-1  Created
+ Container robot-signs-platform-grafana-1  Creating
+ Container robot-signs-platform-actuator-db-1  Created
+ Container robot-signs-platform-actuator-control-1  Creating
+ Container robot-signs-platform-telemetry-db-1  Created
+ Container robot-signs-platform-telemetry-1  Creating
+ Container robot-signs-platform-auth-db-1  Created
+ Container robot-signs-platform-auth-1  Creating
+ Container robot-signs-platform-signs-db-1  Created
+ Container robot-signs-platform-sign-translation-1  Creating
+ Container robot-signs-platform-gateway-1  Created
+ Container robot-signs-platform-grafana-1  Created
+ Container robot-signs-platform-nlp-1  Created
+ Container robot-signs-platform-stt-1  Created
+ Container robot-signs-platform-actuator-control-1  Created
+ Container robot-signs-platform-voice-capture-1  Created
+ Container robot-signs-platform-telemetry-1  Created
+ Container robot-signs-platform-auth-1  Created
+ Container robot-signs-platform-sign-translation-1  Created
+ Container robot-signs-platform-nlp-db-1  Starting
+ Container robot-signs-platform-telemetry-db-1  Starting
+ Container robot-signs-platform-auth-db-1  Starting
+ Container robot-signs-platform-actuator-db-1  Starting
+ Container robot-signs-platform-nats-1  Starting
+ Container robot-signs-platform-prometheus-1  Starting
+ Container robot-signs-platform-signs-db-1  Starting
+ Container robot-signs-platform-auth-db-1  Started
+ Container robot-signs-platform-nats-1  Started
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-auth-db-1  Waiting
+ Container robot-signs-platform-actuator-db-1  Started
+ Container robot-signs-platform-actuator-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-telemetry-db-1  Started
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-telemetry-db-1  Waiting
+ Container robot-signs-platform-nlp-db-1  Started
+ Container robot-signs-platform-nlp-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-signs-db-1  Started
+ Container robot-signs-platform-signs-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-prometheus-1  Started
+ Container robot-signs-platform-grafana-1  Starting
+ Container robot-signs-platform-grafana-1  Started
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-voice-capture-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-stt-1  Starting
+ Container robot-signs-platform-auth-db-1  Healthy
+ Container robot-signs-platform-auth-1  Starting
+ Container robot-signs-platform-gateway-1  Starting
+ Container robot-signs-platform-actuator-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-actuator-control-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-telemetry-db-1  Healthy
+ Container robot-signs-platform-telemetry-1  Starting
+ Container robot-signs-platform-nlp-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nlp-1  Starting
+ Container robot-signs-platform-signs-db-1  Healthy
+ Container robot-signs-platform-sign-translation-1  Starting
+ Container robot-signs-platform-auth-1  Started
+ Container robot-signs-platform-voice-capture-1  Started
+ Container robot-signs-platform-actuator-control-1  Started
+ Container robot-signs-platform-stt-1  Started
+ Container robot-signs-platform-telemetry-1  Started
+ Container robot-signs-platform-nlp-1  Started
+ Container robot-signs-platform-gateway-1  Started
+ Container robot-signs-platform-sign-translation-1  Started
+ Container robot-signs-platform-telemetry-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-telemetry-1  Waiting
+ Container robot-signs-platform-auth-db-1  Waiting
+ Container robot-signs-platform-stt-1  Waiting
+ Container robot-signs-platform-prometheus-1  Waiting
+ Container robot-signs-platform-nlp-db-1  Waiting
+ Container robot-signs-platform-actuator-control-1  Waiting
+ Container robot-signs-platform-gateway-1  Waiting
+ Container robot-signs-platform-grafana-1  Waiting
+ Container robot-signs-platform-nlp-1  Waiting
+ Container robot-signs-platform-signs-db-1  Waiting
+ Container robot-signs-platform-auth-1  Waiting
+ Container robot-signs-platform-voice-capture-1  Waiting
+ Container robot-signs-platform-sign-translation-1  Waiting
+ Container robot-signs-platform-actuator-db-1  Waiting
+ Container robot-signs-platform-prometheus-1  Healthy
+ Container robot-signs-platform-telemetry-db-1  Healthy
+ Container robot-signs-platform-grafana-1  Healthy
+ Container robot-signs-platform-actuator-db-1  Healthy
+ Container robot-signs-platform-signs-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nlp-db-1  Healthy
+ Container robot-signs-platform-auth-db-1  Healthy
+ Container robot-signs-platform-auth-1  Healthy
+ Container robot-signs-platform-actuator-control-1  Healthy
+ Container robot-signs-platform-stt-1  Healthy
+ Container robot-signs-platform-voice-capture-1  Healthy
+ Container robot-signs-platform-gateway-1  Healthy
+ Container robot-signs-platform-telemetry-1  Healthy
+ Container robot-signs-platform-nlp-1  Healthy
+ Container robot-signs-platform-sign-translation-1  Healthy
+ "meets_target_p95": false
+}
+→ results/qa01_asr_borde_4nucleos.json + .csv (60 filas)
+
+==== 3. QA-01 con voz en un equipo de borde emulado: 2 núcleos compartidos
+ actuator-control  Built
+ auth  Built
+ gateway  Built
+ nlp  Built
+ sign-translation  Built
+ stt  Built
+ telemetry  Built
+ voice-capture  Built
+ Container robot-signs-platform-prometheus-1  Recreate
+ Container robot-signs-platform-signs-db-1  Recreate
+ Container robot-signs-platform-actuator-db-1  Recreate
+ Container robot-signs-platform-nlp-db-1  Recreate
+ Container robot-signs-platform-auth-db-1  Recreate
+ Container robot-signs-platform-nats-1  Recreate
+ Container robot-signs-platform-telemetry-db-1  Recreate
+ Container robot-signs-platform-prometheus-1  Recreated
+ Container robot-signs-platform-grafana-1  Recreate
+ Container robot-signs-platform-nlp-db-1  Recreated
+ Container robot-signs-platform-auth-db-1  Recreated
+ Container robot-signs-platform-actuator-db-1  Recreated
+ Container robot-signs-platform-nats-1  Recreated
+ Container robot-signs-platform-voice-capture-1  Recreate
+ Container robot-signs-platform-gateway-1  Recreate
+ Container robot-signs-platform-actuator-control-1  Recreate
+ Container robot-signs-platform-auth-1  Recreate
+ Container robot-signs-platform-nlp-1  Recreate
+ Container robot-signs-platform-stt-1  Recreate
+ Container robot-signs-platform-signs-db-1  Recreated
+ Container robot-signs-platform-sign-translation-1  Recreate
+ Container robot-signs-platform-telemetry-db-1  Recreated
+ Container robot-signs-platform-telemetry-1  Recreate
+ Container robot-signs-platform-auth-1  Recreated
+ Container robot-signs-platform-gateway-1  Recreated
+ Container robot-signs-platform-voice-capture-1  Recreated
+ Container robot-signs-platform-actuator-control-1  Recreated
+ Container robot-signs-platform-telemetry-1  Recreated
+ Container robot-signs-platform-grafana-1  Recreated
+ Container robot-signs-platform-nlp-1  Recreated
+ Container robot-signs-platform-sign-translation-1  Recreated
+ Container robot-signs-platform-stt-1  Recreated
+ Container robot-signs-platform-telemetry-db-1  Starting
+ Container robot-signs-platform-prometheus-1  Starting
+ Container robot-signs-platform-nlp-db-1  Starting
+ Container robot-signs-platform-signs-db-1  Starting
+ Container robot-signs-platform-auth-db-1  Starting
+ Container robot-signs-platform-actuator-db-1  Starting
+ Container robot-signs-platform-nats-1  Starting
+ Container robot-signs-platform-actuator-db-1  Started
+ Container robot-signs-platform-nlp-db-1  Started
+ Container robot-signs-platform-telemetry-db-1  Started
+ Container robot-signs-platform-signs-db-1  Started
+ Container robot-signs-platform-auth-db-1  Started
+ Container robot-signs-platform-prometheus-1  Started
+ Container robot-signs-platform-grafana-1  Starting
+ Container robot-signs-platform-nats-1  Started
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-signs-db-1  Waiting
+ Container robot-signs-platform-auth-db-1  Waiting
+ Container robot-signs-platform-actuator-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nlp-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-telemetry-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-grafana-1  Started
+ Container robot-signs-platform-nlp-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-telemetry-db-1  Healthy
+ Container robot-signs-platform-telemetry-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-actuator-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-stt-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nlp-1  Starting
+ Container robot-signs-platform-auth-db-1  Healthy
+ Container robot-signs-platform-gateway-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-actuator-control-1  Starting
+ Container robot-signs-platform-signs-db-1  Healthy
+ Container robot-signs-platform-voice-capture-1  Starting
+ Container robot-signs-platform-auth-1  Starting
+ Container robot-signs-platform-sign-translation-1  Starting
+ Container robot-signs-platform-telemetry-1  Started
+ Container robot-signs-platform-gateway-1  Started
+ Container robot-signs-platform-voice-capture-1  Started
+ Container robot-signs-platform-stt-1  Started
+ Container robot-signs-platform-nlp-1  Started
+ Container robot-signs-platform-auth-1  Started
+ Container robot-signs-platform-sign-translation-1  Started
+ Container robot-signs-platform-actuator-control-1  Started
+ Container robot-signs-platform-auth-1  Waiting
+ Container robot-signs-platform-actuator-control-1  Waiting
+ Container robot-signs-platform-telemetry-db-1  Waiting
+ Container robot-signs-platform-grafana-1  Waiting
+ Container robot-signs-platform-auth-db-1  Waiting
+ Container robot-signs-platform-actuator-db-1  Waiting
+ Container robot-signs-platform-signs-db-1  Waiting
+ Container robot-signs-platform-voice-capture-1  Waiting
+ Container robot-signs-platform-telemetry-1  Waiting
+ Container robot-signs-platform-sign-translation-1  Waiting
+ Container robot-signs-platform-gateway-1  Waiting
+ Container robot-signs-platform-stt-1  Waiting
+ Container robot-signs-platform-nlp-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nlp-db-1  Waiting
+ Container robot-signs-platform-prometheus-1  Waiting
+ Container robot-signs-platform-telemetry-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-signs-db-1  Healthy
+ Container robot-signs-platform-nlp-db-1  Healthy
+ Container robot-signs-platform-grafana-1  Healthy
+ Container robot-signs-platform-actuator-db-1  Healthy
+ Container robot-signs-platform-prometheus-1  Healthy
+ Container robot-signs-platform-auth-db-1  Healthy
+ Container robot-signs-platform-nlp-1  Healthy
+ Container robot-signs-platform-gateway-1  Healthy
+ Container robot-signs-platform-voice-capture-1  Healthy
+ Container robot-signs-platform-stt-1  Healthy
+ Container robot-signs-platform-telemetry-1  Healthy
+ Container robot-signs-platform-auth-1  Healthy
+ Container robot-signs-platform-actuator-control-1  Healthy
+ Container robot-signs-platform-sign-translation-1  Healthy
+ "meets_target_p95": false
+}
+→ results/qa01_asr_borde_2nucleos.json + .csv (60 filas)
+ Container robot-signs-platform-sign-translation-1  Stopping
+ Container robot-signs-platform-stt-1  Stopping
+ Container robot-signs-platform-gateway-1  Stopping
+ Container robot-signs-platform-grafana-1  Stopping
+ Container robot-signs-platform-auth-1  Stopping
+ Container robot-signs-platform-actuator-control-1  Stopping
+ Container robot-signs-platform-telemetry-1  Stopping
+ Container robot-signs-platform-voice-capture-1  Stopping
+ Container robot-signs-platform-nlp-1  Stopping
+ Container robot-signs-platform-grafana-1  Stopped
+ Container robot-signs-platform-grafana-1  Removing
+ Container robot-signs-platform-grafana-1  Removed
+ Container robot-signs-platform-prometheus-1  Stopping
+ Container robot-signs-platform-voice-capture-1  Stopped
+ Container robot-signs-platform-voice-capture-1  Removing
+ Container robot-signs-platform-auth-1  Stopped
+ Container robot-signs-platform-auth-1  Removing
+ Container robot-signs-platform-voice-capture-1  Removed
+ Container robot-signs-platform-gateway-1  Stopped
+ Container robot-signs-platform-gateway-1  Removing
+ Container robot-signs-platform-auth-1  Removed
+ Container robot-signs-platform-auth-db-1  Stopping
+ Container robot-signs-platform-sign-translation-1  Stopped
+ Container robot-signs-platform-sign-translation-1  Removing
+ Container robot-signs-platform-gateway-1  Removed
+ Container robot-signs-platform-sign-translation-1  Removed
+ Container robot-signs-platform-signs-db-1  Stopping
+ Container robot-signs-platform-stt-1  Stopped
+ Container robot-signs-platform-stt-1  Removing
+ Container robot-signs-platform-prometheus-1  Stopped
+ Container robot-signs-platform-prometheus-1  Removing
+ Container robot-signs-platform-stt-1  Removed
+ Container robot-signs-platform-nlp-1  Stopped
+ Container robot-signs-platform-nlp-1  Removing
+ Container robot-signs-platform-prometheus-1  Removed
+ Container robot-signs-platform-telemetry-1  Stopped
+ Container robot-signs-platform-telemetry-1  Removing
+ Container robot-signs-platform-auth-db-1  Stopped
+ Container robot-signs-platform-auth-db-1  Removing
+ Container robot-signs-platform-nlp-1  Removed
+ Container robot-signs-platform-nlp-db-1  Stopping
+ Container robot-signs-platform-actuator-control-1  Stopped
+ Container robot-signs-platform-actuator-control-1  Removing
+ Container robot-signs-platform-signs-db-1  Stopped
+ Container robot-signs-platform-signs-db-1  Removing
+ Container robot-signs-platform-telemetry-1  Removed
+ Container robot-signs-platform-telemetry-db-1  Stopping
+ Container robot-signs-platform-auth-db-1  Removed
+ Container robot-signs-platform-signs-db-1  Removed
+ Container robot-signs-platform-actuator-control-1  Removed
+ Container robot-signs-platform-nats-1  Stopping
+ Container robot-signs-platform-actuator-db-1  Stopping
+ Container robot-signs-platform-nlp-db-1  Stopped
+ Container robot-signs-platform-nlp-db-1  Removing
+ Container robot-signs-platform-telemetry-db-1  Stopped
+ Container robot-signs-platform-telemetry-db-1  Removing
+ Container robot-signs-platform-nlp-db-1  Removed
+ Container robot-signs-platform-nats-1  Stopped
+ Container robot-signs-platform-nats-1  Removing
+ Container robot-signs-platform-telemetry-db-1  Removed
+ Container robot-signs-platform-actuator-db-1  Stopped
+ Container robot-signs-platform-actuator-db-1  Removing
+ Container robot-signs-platform-nats-1  Removed
+ Container robot-signs-platform-actuator-db-1  Removed
+ Network robot-signs-platform_actuator-data  Removing
+ Network robot-signs-platform_telemetry-data  Removing
+ Network robot-signs-platform_auth-data  Removing
+ Network robot-signs-platform_nlp-data  Removing
+ Network rsp-network  Removing
+ Network robot-signs-platform_signs-data  Removing
+ Network rsp-network  Removed
+ Network robot-signs-platform_actuator-data  Removed
+ Network robot-signs-platform_nlp-data  Removed
+ Network robot-signs-platform_auth-data  Removed
+ Network robot-signs-platform_telemetry-data  Removed
+ Network robot-signs-platform_signs-data  Removed
+ Network robot-signs-platform_telemetry-data  Creating
+ Network robot-signs-platform_telemetry-data  Created
+ Network robot-signs-platform_auth-data  Creating
+ Network robot-signs-platform_auth-data  Created
+ Network robot-signs-platform_signs-data  Creating
+ Network robot-signs-platform_signs-data  Created
+ Network robot-signs-platform_nlp-data  Creating
+ Network robot-signs-platform_nlp-data  Created
+ Network robot-signs-platform_actuator-data  Creating
+ Network robot-signs-platform_actuator-data  Created
+ Network rsp-network  Creating
+ Network rsp-network  Created
+ Container robot-signs-platform-nlp-db-1  Creating
+ Container robot-signs-platform-actuator-db-1  Creating
+ Container robot-signs-platform-telemetry-db-1  Creating
+ Container robot-signs-platform-nats-1  Creating
+ Container robot-signs-platform-auth-db-1  Creating
+ Container robot-signs-platform-prometheus-1  Creating
+ Container robot-signs-platform-signs-db-1  Creating
+ Container robot-signs-platform-nats-1  Created
+ Container robot-signs-platform-gateway-1  Creating
+ Container robot-signs-platform-voice-capture-1  Creating
+ Container robot-signs-platform-stt-1  Creating
+ Container robot-signs-platform-signs-db-1  Created
+ Container robot-signs-platform-sign-translation-1  Creating
+ Container robot-signs-platform-nlp-db-1  Created
+ Container robot-signs-platform-nlp-1  Creating
+ Container robot-signs-platform-prometheus-1  Created
+ Container robot-signs-platform-grafana-1  Creating
+ Container robot-signs-platform-auth-db-1  Created
+ Container robot-signs-platform-actuator-db-1  Created
+ Container robot-signs-platform-auth-1  Creating
+ Container robot-signs-platform-actuator-control-1  Creating
+ Container robot-signs-platform-telemetry-db-1  Created
+ Container robot-signs-platform-telemetry-1  Creating
+ Container robot-signs-platform-gateway-1  Created
+ Container robot-signs-platform-voice-capture-1  Created
+ Container robot-signs-platform-stt-1  Created
+ Container robot-signs-platform-sign-translation-1  Created
+ Container robot-signs-platform-grafana-1  Created
+ Container robot-signs-platform-nlp-1  Created
+ Container robot-signs-platform-actuator-control-1  Created
+ Container robot-signs-platform-auth-1  Created
+ Container robot-signs-platform-telemetry-1  Created
+ Container robot-signs-platform-nlp-db-1  Starting
+ Container robot-signs-platform-prometheus-1  Starting
+ Container robot-signs-platform-actuator-db-1  Starting
+ Container robot-signs-platform-telemetry-db-1  Starting
+ Container robot-signs-platform-signs-db-1  Starting
+ Container robot-signs-platform-auth-db-1  Starting
+ Container robot-signs-platform-nats-1  Starting
+ Container robot-signs-platform-signs-db-1  Started
+ Container robot-signs-platform-nlp-db-1  Started
+ Container robot-signs-platform-telemetry-db-1  Started
+ Container robot-signs-platform-nats-1  Started
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-signs-db-1  Waiting
+ Container robot-signs-platform-telemetry-db-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-nlp-db-1  Waiting
+ Container robot-signs-platform-auth-db-1  Started
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-auth-db-1  Waiting
+ Container robot-signs-platform-actuator-db-1  Started
+ Container robot-signs-platform-nats-1  Waiting
+ Container robot-signs-platform-actuator-db-1  Waiting
+ Container robot-signs-platform-prometheus-1  Started
+ Container robot-signs-platform-grafana-1  Starting
+ Container robot-signs-platform-grafana-1  Started
+ Container robot-signs-platform-telemetry-db-1  Healthy
+ Container robot-signs-platform-signs-db-1  Healthy
+ Container robot-signs-platform-nlp-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-auth-db-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-gateway-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-voice-capture-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-sign-translation-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-actuator-db-1  Healthy
+ Container robot-signs-platform-actuator-control-1  Starting
+ Container robot-signs-platform-telemetry-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-auth-1  Starting
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nats-1  Healthy
+ Container robot-signs-platform-nlp-1  Starting
+ Container robot-signs-platform-stt-1  Starting
+ Container robot-signs-platform-voice-capture-1  Started
+ Container robot-signs-platform-gateway-1  Started
+ Container robot-signs-platform-auth-1  Started
+ Container robot-signs-platform-telemetry-1  Started
+ Container robot-signs-platform-stt-1  Started
+ Container robot-signs-platform-nlp-1  Started
+ Container robot-signs-platform-sign-translation-1  Started
+ Container robot-signs-platform-actuator-control-1  Started
+experimentos de la revisión terminados sobre da6e3ab
+scripts/run_revision_experiments.sh: line 51: 15658 Terminated: 15          "$LEGACY_VENV/bin/python" -m uvicorn app.main:app --host 127.0.0.1 --port 8090 > "$WORK/legacy.log" 2>&1
+scripts/run_revision_experiments.sh: line 51: 17612 Terminated: 15          NATS_URL=nats://127.0.0.1:4222 STT_PROVIDER=kichwa KICHWA_CONFIG_PATH=$CFG BUS_DURABLE_SUBJECTS=voice.audio.chunk BUS_DURABLE_MAX_AGE_S=30 PYTHONPATH=$WORK/stt:$ROOT/libs:$WORK/legacy "$LEGACY_VENV/bin/uvicorn" rspstt.main:app --host 127.0.0.1 --port 8095 > "$WORK/stt.log" 2>&1

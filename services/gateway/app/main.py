@@ -28,6 +28,8 @@ import json
 import os
 import posixpath
 import re
+import sqlite3
+import time
 from collections import defaultdict
 
 import httpx
@@ -61,9 +63,52 @@ client = httpx.AsyncClient(timeout=httpx.Timeout(30.0))
 
 # suscriptores SSE por sesión
 _subscribers: dict[str, list[asyncio.Queue]] = defaultdict(list)
-# ponytail: dueños de sesión en memoria; se pierden al reiniciar la pasarela y no se comparten entre
-# réplicas (pasarlos a la base o al token de sesión si la pasarela se replica).
-_owners: dict[str, str] = {}
+
+
+class _Owners:
+    """Dueño de cada sesión en SQLite: sobrevive al reinicio y lo comparten las pasarelas del mismo equipo.
+
+    ponytail: SQLite en un volumen local; con pasarelas en varios nodos, pasar a PostgreSQL o a un token de
+    sesión firmado.
+    """
+
+    def __init__(self, path: str, ttl_s: float, max_active: int) -> None:
+        if path != ":memory:":
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        self.db = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
+        self.db.execute("CREATE TABLE IF NOT EXISTS owners (sid TEXT PRIMARY KEY, sub TEXT, created REAL)")
+        self.ttl_s, self.max_active = ttl_s, max_active
+
+    def _purge(self) -> None:
+        self.db.execute("DELETE FROM owners WHERE created < ?", (time.time() - self.ttl_s,))
+
+    def get(self, sid: str, default=None):
+        row = self.db.execute("SELECT sub FROM owners WHERE sid = ? AND created >= ?",
+                              (sid, time.time() - self.ttl_s)).fetchone()
+        return row[0] if row else default
+
+    def __contains__(self, sid: str) -> bool:
+        return self.get(sid) is not None
+
+    def __getitem__(self, sid: str) -> str:
+        sub = self.get(sid)
+        if sub is None:
+            raise KeyError(sid)
+        return sub
+
+    def __setitem__(self, sid: str, sub: str) -> None:
+        self._purge()
+        if self.db.execute("SELECT COUNT(*) FROM owners").fetchone()[0] >= self.max_active:
+            raise HTTPException(503, "demasiadas sesiones activas")
+        self.db.execute("INSERT OR REPLACE INTO owners VALUES (?, ?, ?)", (sid, sub, time.time()))
+
+    def __delitem__(self, sid: str) -> None:
+        self.db.execute("DELETE FROM owners WHERE sid = ?", (sid,))
+
+
+_owners = _Owners(os.getenv("GATEWAY_DB_PATH", "/data/sessions.db"),
+                  ttl_s=float(os.getenv("SESSION_TTL_S", str(24 * 3600))),
+                  max_active=int(os.getenv("MAX_ACTIVE_SESSIONS", "10000")))
 _SEGMENT = re.compile(r"[A-Za-z0-9_.-]+")
 
 
@@ -73,9 +118,18 @@ def _owned(session_id: str, user: dict) -> None:
         raise HTTPException(404, "sesión no encontrada")
 
 
+SSE_QUEUE_MAX = int(os.getenv("SSE_QUEUE_MAX", "256"))
+OVERFLOW = "gateway.overflow"
+
+
 async def _fanout(subject: str, data: dict) -> None:
     for q in list(_subscribers.get(data.get("session_id", ""), [])):
-        q.put_nowait({"subject": subject, "data": data})
+        try:
+            q.put_nowait({"subject": subject, "data": data})
+        except asyncio.QueueFull:  # cliente lento: se le avisa y se cierra su canal, no se acumula
+            while not q.empty():
+                q.get_nowait()
+            q.put_nowait({"subject": OVERFLOW, "data": {"session_id": data.get("session_id")}})
 
 
 @svc.on_startup
@@ -141,7 +195,7 @@ async def session_events(session_id: str, request: Request, user: dict = Depends
                          until_done: bool = True, timeout_s: float = 60.0):
     """Server-Sent Events con cada evento del pipeline para la sesión."""
     _owned(session_id, user)
-    q: asyncio.Queue = asyncio.Queue()
+    q: asyncio.Queue = asyncio.Queue(maxsize=SSE_QUEUE_MAX)
     _subscribers[session_id].append(q)
 
     async def gen():
@@ -159,6 +213,8 @@ async def session_events(session_id: str, request: Request, user: dict = Depends
                     continue
                 yield f"event: {item['subject']}\ndata: {json.dumps(item['data'])}\n\n"
                 d = item["data"]
+                if item["subject"] == OVERFLOW:
+                    break
                 if until_done and item["subject"] == Subjects.ACTUATOR_STATE and d.get("status") in ("done", "failed"):
                     break
         finally:

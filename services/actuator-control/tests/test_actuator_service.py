@@ -235,3 +235,89 @@ def test_keyframes_are_executed_after_the_main_pose(act):
     wave.keyframes = [[ServoTarget(servo_id=13, angle=110)], [ServoTarget(servo_id=13, angle=80)]]
     asyncio.run(m.execute_plan(plan([wave])))
     assert states(bus)[-1].servo_positions[13] == 80
+
+
+# ---------------------------------------------------------------- revisión del tutor (2.7)
+def test_duplicate_plan_from_same_origin_is_discarded(act):
+    """Entrega al menos una vez: el mismo ingreso de origen no mueve el brazo dos veces."""
+    m, bus = act
+    asyncio.run(m.handle_plan(plan([g("HOLA", {1: 100})], origin_id="audio-1", options={"dry_run": True})))
+    asyncio.run(m.handle_plan(plan([g("HOLA", {1: 100})], origin_id="audio-1", options={"dry_run": True})))
+    assert [s.status.value for s in states(bus)] == ["accepted", "done"]
+    asyncio.run(m.handle_plan(plan([g("HOLA", {1: 100})], origin_id="audio-2", options={"dry_run": True})))
+    assert len(states(bus)) == 4
+
+
+def test_plan_without_origin_is_never_treated_as_duplicate(act):
+    m, bus = act
+    for _ in range(2):
+        asyncio.run(m.handle_plan(plan([g("A", {1: 100})], options={"dry_run": True})))
+    assert len(states(bus)) == 4
+
+
+def test_joints_the_robot_does_not_have_are_dropped_not_sent(act):
+    """El contrato no fija 15 articulaciones: una seña de un modelo mayor se ejecuta con las que hay."""
+    m, bus = act
+    from app.hardware import order_targets
+    assert [sid for sid, _ in order_targets({1: 100, 16: 90, 30: 10})] == [1]
+    asyncio.run(m.execute_plan(plan([g("X", {12: 100, 16: 90})])))
+    assert states(bus)[-1].status.value == "done" and 16 not in states(bus)[-1].servo_positions
+
+
+def test_api_rejects_joint_ids_outside_this_robot(api):
+    m, c, h = api
+    assert c.post("/actuator/servo", json={"servo_id": 16, "angle": 90}, headers=h).status_code == 422
+    assert c.post("/actuator/pose", json={"targets": [{"servo_id": 40, "angle": 90}]}, headers=h).status_code == 422
+
+
+def test_trajectory_driver_owns_the_motion_and_ends_exactly_on_target(monkeypatch):
+    """ADR-005: la trayectoria de mínimo jerk vive en el actuador; la tableta solo reenvía bytes."""
+    monkeypatch.setenv("TRAJ_COMMAND_GAP_MS", "0")
+    import importlib
+    import app.trajectory as traj
+    importlib.reload(traj)
+    import app.drivers as d
+    importlib.reload(d)
+    drv = d.TrajectorySerialDriver("loop://")
+
+    async def run():
+        await drv.connect()  # homing: directo a la posición inicial
+        assert drv.sent == {ch: a for ch, a in d.home_targets() if ch not in d.INACTIVE}
+        drv._ser.reset_input_buffer()
+        await drv.segment([(12, 120), (1, 40)], "X")
+        frames = drv._ser.read(4096)
+        cmds = [(frames[i + 1], frames[i + 2]) for i in range(0, len(frames), 3)]
+        assert all(frames[i] == 200 for i in range(0, len(frames), 3))  # trama heredada [200, servo, ángulo]
+        arm = [a for ch, a in cmds if ch == 12]
+        assert arm[-1] == 120 and len(arm) >= (120 - 90) // 3  # pasos de 3° como máximo en el brazo
+        assert max(abs(b - a) for a, b in zip([90] + arm, arm)) <= 3
+        assert drv.sent[1] == 40 and drv.sent[12] == 120 and drv.gestures_log[-1]["label"] == "X"
+
+    asyncio.run(run())
+
+
+def test_spelled_word_letters_do_not_return_home_between_them():
+    import app.trajectory as traj
+    word = [Gesture(gloss="SOL:S", kind="fingerspell", targets=[]), Gesture(gloss="SOL:O", kind="fingerspell", targets=[]),
+            Gesture(gloss="HOLA", kind="sign", targets=[])]
+    assert traj.mid_spelled_word(word, 0) and not traj.mid_spelled_word(word, 1) and not traj.mid_spelled_word(word, 2)
+
+
+def test_same_event_redelivered_is_not_queued_twice(act):
+    """F06: sin origen, la reentrega del mismo event_id tampoco repite el movimiento."""
+    m, _ = act
+    p = plan([g("A", {1: 20})])
+    asyncio.run(m.handle_plan(p))
+    asyncio.run(m.handle_plan(p))
+    assert m.queue.qsize() == 1
+    m.queue.get_nowait()
+
+
+def test_full_arm_queue_rejects_plan_explicitly(act, monkeypatch):
+    """F07: con la cola del brazo llena, el plan termina en failed en lugar de acumularse."""
+    m, bus = act
+    monkeypatch.setattr(m, "queue", asyncio.Queue(maxsize=1))
+    asyncio.run(m.handle_plan(plan([g("A", {1: 20})])))
+    asyncio.run(m.handle_plan(plan([g("B", {1: 30})])))
+    assert m.queue.qsize() == 1
+    assert states(bus)[-1].status.value == "failed" and "llena" in states(bus)[-1].error

@@ -170,6 +170,7 @@ async def handle_text(event: TextTranscribed):  # type: ignore[override]
         res = await process(event.text, event.language)
     out = GlossSequence(
         session_id=event.session_id,
+        origin_id=event.origin_id,
         source_text=event.text,
         trace={**event.trace, "glossed": now_ms()},
         options=event.options,

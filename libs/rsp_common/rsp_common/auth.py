@@ -30,7 +30,10 @@ def auth_enabled() -> bool:
 
 
 def decode_token(token: str) -> dict:
-    return jwt.decode(token, secret(), algorithms=[ALGORITHM])
+    claims = jwt.decode(token, secret(), algorithms=[ALGORITHM], options={"require": ["exp", "iat", "sub"]})
+    if not str(claims["sub"]).strip():
+        raise jwt.InvalidTokenError("sub vacío")
+    return claims
 
 
 def has_role(user: dict, *roles: str) -> bool:

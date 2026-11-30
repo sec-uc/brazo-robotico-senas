@@ -334,12 +334,12 @@ def qa06(args) -> None:
     # fallo: el proceso del STT termina (SIGTERM a PID 1); la política restart:unless-stopped lo levanta
     if args.mode == "crash":
         # la imagen slim no trae `kill`; Python sí está
-        subprocess.run(["docker", "compose", "exec", "-T", "stt", "python", "-c",
+        subprocess.run(["docker", "compose", "exec", "-T", args.service, "python", "-c",
                         "import os, signal; os.kill(1, signal.SIGTERM)"], cwd=ROOT)
     else:  # parada prolongada: se detiene y se vuelve a arrancar a mano tras --outage s
-        subprocess.run("docker compose stop stt", shell=True, cwd=ROOT, capture_output=True)
+        subprocess.run(f"docker compose stop {args.service}", shell=True, cwd=ROOT, capture_output=True)
         time.sleep(args.outage)
-        subprocess.run("docker compose start stt", shell=True, cwd=ROOT, capture_output=True)
+        subprocess.run(f"docker compose start {args.service}", shell=True, cwd=ROOT, capture_output=True)
     time.sleep(args.observe)
     stop.set()
     for th in threads:
@@ -661,7 +661,8 @@ def replica(args) -> None:
             r = session(c, h, audio=corpus / fname, options={"dry_run": True}, timeout_s=120)
             return {"status": r["status"], "wall_ms": round(r["wall_ms"], 1), "transcript": r.get("transcript") or "", "polls": None}
 
-        for system in ("actual", "propuesta"):  # calentamiento, no se analiza
+        name = args.name  # "propuesta" (microservicios) o "monolito" (ADR-001, revisión del tutor)
+        for system in ("actual", name):  # calentamiento, no se analiza
             measure(system, items[0][0])
         for rep in range(1, args.reps + 1):
             rnd = random.Random(1000 + rep)
@@ -669,19 +670,19 @@ def replica(args) -> None:
             rnd.shuffle(order)
             for pos, k in enumerate(order):
                 fname, ref, voice = items[k]
-                systems = ["actual", "propuesta"]
+                systems = ["actual", name]
                 rnd.shuffle(systems)
                 for first, system in enumerate(systems):
                     m = measure(system, fname)
                     rows.append({"rep": rep, "pos": pos, "file": fname, "voice": voice, "reference": ref, "system": system,
                                  "first": first == 0, **m, "valid": m["status"] == "done" and bool(m["transcript"].strip())})
                     print(f"rep {rep} {pos + 1:2d}/60 {system:9s} {m['wall_ms']:7.0f} ms {m['transcript'][:24]!r}")
-    out = {"label": "replica", "reps": args.reps, "n": len(rows), "plan": "docs/plan-replica-qa01.md (etiqueta plan-replica-qa01)",
+    out = {"label": args.label, "system_under_test": name, "reps": args.reps, "n": len(rows), "plan": "docs/plan-replica-qa01.md (etiqueta plan-replica-qa01)",
            "by_system": {s: {"n": sum(r["system"] == s for r in rows), "valid": sum(r["valid"] for r in rows if r["system"] == s),
                              "wall_ms": describe([r["wall_ms"] for r in rows if r["system"] == s and r["valid"]])}
-                         for s in ("actual", "propuesta")}}
+                         for s in ("actual", name)}}
     print(json.dumps(out["by_system"], indent=1, ensure_ascii=False))
-    save("qa01_replica", out, rows)
+    save("qa01_replica" if args.label == "replica" else f"qa01_replica_{args.label}", out, rows)
 
 
 def main() -> None:
@@ -690,6 +691,7 @@ def main() -> None:
     p = sub.add_parser("legacy"); p.add_argument("--label", default="whisper_base"); p.add_argument("--n", type=int, default=60)
     p.add_argument("--url", default="http://127.0.0.1:8090")
     p = sub.add_parser("replica"); p.add_argument("--reps", type=int, default=5); p.add_argument("--url", default="http://127.0.0.1:8090")
+    p.add_argument("--label", default="replica"); p.add_argument("--name", default="propuesta", help="nombre del sistema medido en las filas")
     p = sub.add_parser("qa01"); p.add_argument("--label", default="whisper_base"); p.add_argument("--n", type=int, default=0, help="0 = una pasada por el corpus")
     p.add_argument("--corpus", default="audio_tts", help="carpeta de data/ con manifest.tsv")
     sub.add_parser("qa09")
@@ -702,6 +704,7 @@ def main() -> None:
     p.add_argument("--outage", type=float, default=15)
     p.add_argument("--observe", type=float, default=35)
     p.add_argument("--session-timeout", type=float, default=8)
+    p.add_argument("--service", default="stt", help="contenedor que falla: stt, o monolith en el monolito puro (el reconocimiento va dentro)")
     p = sub.add_parser("qa06r")
     p.add_argument("--label", default="ciclos"); p.add_argument("--mode", choices=["ciclos", "rafaga"], default="ciclos")
     p.add_argument("--cycles", type=int, default=30); p.add_argument("--reps", type=int, default=3)

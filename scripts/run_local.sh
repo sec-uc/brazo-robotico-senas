@@ -19,6 +19,7 @@ export AUTH_ENABLED="${AUTH_ENABLED:-true}"
 export SIGNS_DB_PATH="$DATA/signs.db"
 export SIGNS_SEED_PATH="$ROOT/data/signs_seed.json"
 export TELEMETRY_DB_PATH="$DATA/telemetry.db"
+export GATEWAY_DB_PATH="$DATA/sessions.db"
 export KICHWA_DICTIONARY_PATH="$ROOT/data/kichwa_dictionary.json"
 export AUTH_URL=http://127.0.0.1:8001 VOICE_CAPTURE_URL=http://127.0.0.1:8002 STT_URL=http://127.0.0.1:8003
 export NLP_URL=http://127.0.0.1:8004 SIGN_TRANSLATION_URL=http://127.0.0.1:8005

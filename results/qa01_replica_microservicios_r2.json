@@ -1,0 +1,46 @@
+{
+  "experiment": "qa01_replica_microservicios_r2",
+  "environment": {
+    "timestamp_utc": "2026-11-20T13:35:18+00:00",
+    "host": "macOS-26.5.2-arm64-arm-64bit",
+    "cpu": "Apple M4 Pro",
+    "cpus": 12,
+    "docker": "28.1.1",
+    "git_commit": "da6e3ab",
+    "git_dirty": false,
+    "stt_provider": "kichwa-nativo"
+  },
+  "label": "microservicios_r2",
+  "system_under_test": "propuesta",
+  "reps": 5,
+  "n": 600,
+  "plan": "docs/plan-replica-qa01.md (etiqueta plan-replica-qa01)",
+  "by_system": {
+    "actual": {
+      "n": 300,
+      "valid": 238,
+      "wall_ms": {
+        "n": 238,
+        "mean": 710.5991596638655,
+        "median": 436.65,
+        "p95": 3553.1399999999994,
+        "sd": 1293.7802009762358,
+        "min": 79.4,
+        "max": 8860.7
+      }
+    },
+    "propuesta": {
+      "n": 300,
+      "valid": 238,
+      "wall_ms": {
+        "n": 238,
+        "mean": 777.4936974789916,
+        "median": 501.6,
+        "p95": 899.844999999972,
+        "sd": 1392.7877822913995,
+        "min": 132.5,
+        "max": 9154.8
+      }
+    }
+  }
+}

@@ -41,10 +41,15 @@ Toda la configuración se lee de `.env` (plantilla en [`.env.example`](../.env.e
 | `WHISPER_MODEL` | no | `base` | Tamaño del modelo de Whisper |
 | `STT_REPLICAS` | no | `1` | Réplicas del servicio de reconocimiento |
 | `TRANSLATION_PROVIDER` | no | `dictionary` | `none`, `dictionary` o `google` |
-| `ACTUATOR_DRIVER` | no | `simulator` | `simulator` o `serial` |
+| `ACTUATOR_DRIVER` | no | `simulator` | `simulator`, `serial` o `trajectory` (trayectoria suave generada en el actuador) |
 | `SIM_INTER_COMMAND_MS` | no | `150` | Espera del simulador entre comandos; `0` mide solo la arquitectura |
 | `*_DB_PASSWORD` | no | `dev-…` | Contraseña de la base de cada servicio; cámbiela en cualquier despliegue real |
-| `LOG_LEVEL` | no | `INFO` | Con `DEBUG`, el servicio lingüístico registra también el texto dicho |
+| `LOG_LEVEL` | no | `INFO` | Con `DEBUG`, el reconocimiento y el servicio lingüístico registran también el texto dicho |
+| `SESSION_TTL_S` | no | `86400` | Vigencia de una sesión en la pasarela (su dueño se guarda en el volumen `gateway-data`) |
+| `MAX_ACTIVE_SESSIONS` | no | `10000` | Sesiones activas como máximo; por encima, la pasarela responde 503 |
+| `SSE_QUEUE_MAX` | no | `256` | Eventos pendientes por cliente SSE; si se llena, recibe `gateway.overflow` y se cierra el canal |
+| `MAX_QUEUED_PLANS` | no | `32` | Planes en espera del brazo; con la cola llena, el plan termina en `failed` |
+| `BUS_MAX_DELIVER` | no | `3` | Intentos de un mensaje durable que falla antes de descartarlo con un registro de error |
 
 ## 3. Despliegue con Docker Compose
 
@@ -86,7 +91,7 @@ scripts/run_actuator_native.sh /dev/tty.usbserial-XXXX                       # a
 python3 scripts/e2e_demo.py "hola"
 ```
 
-Con el brazo conectado a una tableta, el cliente hace de puente: recibe el plan por SSE y envía los ángulos al *firmware*. `scripts/doctor.sh` comprueba los requisitos, construye, levanta y ejecuta la demostración en un solo paso.
+Con el brazo conectado a una tableta, el cliente móvil es un puente USB que solo reenvía bytes: el servicio de actuadores genera la trayectoria (`ACTUATOR_DRIVER=trajectory SERIAL_PORT=socket://<ip-de-la-tableta>:7000`, [ADR-005](adr/ADR-005-unico-dueno-del-hardware.md)). `scripts/doctor.sh` comprueba los requisitos, construye, levanta y ejecuta la demostración en un solo paso.
 
 ## 6. Ejecución sin Docker
 
@@ -139,7 +144,7 @@ El tablero muestra la latencia de extremo a extremo y por etapa, los eventos pro
 ## 10. Pruebas
 
 ```bash
-python -m pytest -q        # 169 pruebas unitarias; no requieren red, bus ni contenedores
+python -m pytest -q        # 206 pruebas unitarias; no requieren red, bus ni contenedores
 ```
 
 ## 11. Solución de problemas
@@ -151,7 +156,8 @@ python -m pytest -q        # 169 pruebas unitarias; no requieren red, bus ni con
 | Un servicio no pasa a `healthy` | La base de datos aún no acepta conexiones | `docker compose logs <servicio>`; el servicio reintenta al arrancar |
 | La sesión no recibe eventos | El flujo SSE se abrió después de enviar el texto | Abra `/events` antes de enviar; `e2e_demo.py` lo hace en ese orden |
 | El brazo no se mueve en macOS | Docker no expone el USB | Ejecute el actuador de forma nativa (§5) |
-| HTTP 404 al consultar una sesión | La sesión es de otro usuario o la pasarela se reinició | Cree una sesión nueva con el mismo token |
+| HTTP 404 al consultar una sesión | La sesión es de otro usuario o caducó (`SESSION_TTL_S`) | Cree una sesión nueva con el mismo token |
+| Un servicio pasa a `unhealthy` sin haber caído | `/ready` da 503 porque perdió el bus | Revise `docker compose logs nats`; vuelve a `healthy` al reconectar |
 
 ## 12. Diferencias con el repositorio de desarrollo
 
@@ -159,4 +165,5 @@ python -m pytest -q        # 169 pruebas unitarias; no requieren red, bus ni con
 - Las pruebas `test_seed_file_is_valid` y `test_gloss_and_dictionary_endpoints`, que comprobaban el tamaño de esos datos, se ajustaron al de los datos de ejemplo.
 - Los audios del corpus se regeneran con `scripts/generate_audio_corpus.sh`; `data/audio_sha256.txt` contiene las sumas de los originales.
 - El proveedor `kichwa` del reconocimiento y la línea base de la arquitectura anterior requieren el código de esa arquitectura, que no es público.
+- Incluye las correcciones de una auditoría externa del sistema (26 de noviembre de 2026): confirmación de mensajes solo tras éxito con reintentos acotados, sesiones persistentes en la pasarela, validación del rango de ángulos y de las peticiones, readiness separada de liveness, descarte de duplicados, colas con tope, JWT con `exp`, `iat` y `sub` obligatorios, transcripción fuera de los registros INFO y rangos medios en el tamaño del efecto (los resultados publicados no cambian).
 - Incluye un endurecimiento de seguridad posterior a la evaluación: credenciales obligatorias, aislamiento de sesiones y de su telemetría, y la clave del traductor externo enviada en cabecera.

@@ -3,29 +3,35 @@ prototipo; el esquema es trivialmente portable a PostgreSQL).
 
 Sustituye al `abecedario.xlsx` empaquetado en la app Flutter: las señas se
 consultan y editan por API sin recompilar ningún cliente (resuelve P3 del
-diagnóstico). Cada seña guarda los 15 ángulos objetivo tal como los definió el
+diagnóstico). Cada seña guarda un ángulo por articulación del robot de la
+instancia (JOINT_COUNT, 15 en el brazo del caso), tal como los definió el
 equipo del robot; la validación de límites físicos NO se hace aquí sino en el
 servicio de actuadores, que es el único dueño del modelo del hardware.
 """
 from __future__ import annotations
 
 import json
+import logging
+import os
 from pathlib import Path
 from typing import Annotated
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from rsp_common.db import Database
 
-SERVO_COUNT = 15
-Pose = Annotated[list[int], Field(min_length=SERVO_COUNT, max_length=SERVO_COUNT)]
+SERVO_COUNT = int(os.getenv("JOINT_COUNT", "15"))  # punto de variación: articulaciones del robot
+# rango del protocolo (el mismo de ServoTarget); los límites físicos más estrechos los aplica el actuador
+Angle = Annotated[int, Field(ge=0, le=180)]
+Pose = Annotated[list[Angle], Field(min_length=SERVO_COUNT, max_length=SERVO_COUNT)]
+log = logging.getLogger("rsp.signs")
 
 
 class Sign(BaseModel):
     gloss: str = Field(description="etiqueta en mayúsculas")
-    angles: list[int] = Field(min_length=SERVO_COUNT, max_length=SERVO_COUNT)
+    angles: Pose
     image_path: str | None = None
-    hold_ms: int = 600
+    hold_ms: int = Field(default=600, ge=0, le=10_000)
     source: str = "manual"
     kichwa: str | None = Field(default=None, description="traducción al kichwa para mostrar en clientes")
     motion: list[Pose] = Field(default_factory=list, description="poses siguientes (seña con movimiento)")
@@ -57,7 +63,16 @@ class SignRepository:
                 c.execute("ALTER TABLE signs ADD COLUMN motion TEXT")
 
     @staticmethod
-    def _row(r) -> Sign:
+    def _row(r) -> Sign | None:
+        """Una fila guardada antes de validar el rango no rompe la planificación: se omite y se avisa."""
+        try:
+            return SignRepository._parse(r)
+        except ValidationError as exc:
+            log.warning("seña %s guardada con datos fuera del protocolo; se omite: %s", r["gloss"], exc)
+            return None
+
+    @staticmethod
+    def _parse(r) -> Sign:
         return Sign(gloss=r["gloss"], angles=json.loads(r["angles"]), image_path=r["image_path"],
                     hold_ms=r["hold_ms"], source=r["source"], kichwa=r["kichwa"],
                     motion=json.loads(r["motion"]) if r["motion"] else [])
@@ -99,7 +114,7 @@ class SignRepository:
                                  (prefix.upper() + "%", limit)).fetchall()
             else:
                 rows = c.execute("SELECT * FROM signs ORDER BY gloss LIMIT ?", (limit,)).fetchall()
-        return [self._row(r) for r in rows]
+        return [s for s in map(self._row, rows) if s is not None]
 
     def count(self) -> int:
         with self._conn() as c:

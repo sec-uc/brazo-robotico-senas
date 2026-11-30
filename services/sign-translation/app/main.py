@@ -15,12 +15,18 @@ import os
 from pathlib import Path
 
 from fastapi import Depends, HTTPException
+from pydantic import BaseModel, Field, StrictBool, StrictStr
 
 from rsp_common.auth import require_user
 from rsp_common.events import Gesture, GesturePlan, GlossSequence, ServoTarget, Subjects, now_ms
 from rsp_common.service import Service
 
 from .repository import Sign, SignRepository
+
+class PlanRequest(BaseModel):
+    glosses: list[StrictStr] = Field(default_factory=list, max_length=200)
+    fingerspell: StrictBool = True
+
 
 svc = Service("sign-translation")
 app = svc.app
@@ -93,6 +99,7 @@ async def handle_glosses(event: GlossSequence):  # type: ignore[override]
         gestures, unknown = plan_for(event.glosses, bool(event.options.get("fingerspell", True)))
     out = GesturePlan(
         session_id=event.session_id,
+        origin_id=event.origin_id,
         gestures=gestures,
         unknown_glosses=unknown,
         trace={**event.trace, "planned": now_ms()},
@@ -136,8 +143,8 @@ async def delete_sign(gloss: str, user: dict = Depends(require_user)):
 
 @app.post("/plan", tags=["signs"])
 @app.post("/signs/plan", tags=["signs"])
-async def plan_endpoint(body: dict):
+async def plan_endpoint(body: PlanRequest):
     """Planificación síncrona sin ejecutar (vista previa / confirmación manual en
     clientes, depuración): {"glosses": ["HOLA", "MAMA"], "fingerspell": true}"""
-    gestures, unknown = plan_for([g.upper() for g in body.get("glosses", [])], bool(body.get("fingerspell", True)))
+    gestures, unknown = plan_for([g.upper() for g in body.glosses], body.fingerspell)
     return {"gestures": gestures, "unknown_glosses": unknown}

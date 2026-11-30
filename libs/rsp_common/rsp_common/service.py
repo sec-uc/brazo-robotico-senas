@@ -24,6 +24,7 @@ from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Response
+from fastapi.responses import JSONResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 
 from .bus import EventBus
@@ -95,6 +96,13 @@ class Service:
                 "bus_connected": self.bus.connected,
                 "uptime_s": round(time.time() - self.started_at, 1),
             }
+
+        @self.app.get("/ready", tags=["ops"])
+        async def ready():
+            """Readiness: 503 si falta una dependencia (el bus); /health queda como liveness."""
+            ok = (not self.needs_bus) or self.bus.connected
+            return JSONResponse({"service": self.name, "ready": ok, "bus_connected": self.bus.connected},
+                                status_code=200 if ok else 503)
 
         @self.app.get("/metrics", tags=["ops"])
         async def metrics():

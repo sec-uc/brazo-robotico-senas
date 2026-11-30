@@ -1,0 +1,46 @@
+{
+  "escenario": "QA-03 ejecutado en la arquitectura actual (revisión del tutor, 3.14)",
+  "fecha": "2026-11-19",
+  "cambio": "Añadir faster-whisper como motor seleccionable por configuración en la API actual (whisper.engine), el mismo tipo de cambio que se ejecutó en la propuesta (openai-whisper como proveedor nuevo).",
+  "repositorio": "kichwa-app-api, rama observaciones-tutor (sobre 3dc0738)",
+  "archivos": [
+    {
+      "archivo": "kichwa_translator/audio/faster_whisper_engine.py",
+      "mas": 29,
+      "menos": 0,
+      "nota": "motor nuevo con la interfaz de whisper.transcribe"
+    },
+    {
+      "archivo": "kichwa_translator/pipeline.py",
+      "mas": 8,
+      "menos": 3,
+      "nota": "carga del motor según la configuración"
+    },
+    {
+      "archivo": "config/config.yaml",
+      "mas": 2,
+      "menos": 0,
+      "nota": "clave whisper.engine"
+    },
+    {
+      "archivo": "requirements.txt",
+      "mas": 1,
+      "menos": 0,
+      "nota": "dependencia"
+    }
+  ],
+  "resumen": {
+    "archivos": 4,
+    "lineas_mas": 40,
+    "lineas_menos": 3,
+    "unidades_desplegables": 1,
+    "propuesta_mismo_cambio": {
+      "archivos": 3,
+      "lineas_mas": 43,
+      "servicios": 1
+    }
+  },
+  "verificacion": "API levantada con engine=faster-whisper (fp16=false, sin Distil-Whisper): hola__v0, mama__v1 y manzana__v0 transcritos ('Hola.', '¡Mama!', 'Manzana.') por el flujo de la aplicación (subida, procesamiento y sondeo).",
+  "no_ejecutado": "El teléfono conserva su propio reconocimiento nativo (speech_to_text): sustituir el motor en todo el sistema exige además cambiar la aplicación; esa parte sigue estimada por auditoría (4 archivos, docs/auditoria-impacto-cambio.md).",
+  "lectura": "Ejecutado sobre el mismo tipo de cambio, la API actual toca 4 archivos frente a 3 de la propuesta, ambos en una sola unidad desplegable. La auditoría estimaba 6 archivos en la API para una sustitución (que retira el motor anterior); añadir un motor seleccionable, como en la propuesta, toca menos. La diferencia en el servidor es pequeña; la que mide QA-03 está en el segundo camino de reconocimiento del teléfono."
+}

@@ -1,0 +1,137 @@
+{
+  "nota": "Análisis exploratorio posterior a la evaluación (revisión del tutor, 2026-11-19).",
+  "colas_replicacion": {
+    "actual": {
+      "validas": 238,
+      "p90_ms": 597.89,
+      "p95_ms": 2167.944999999988,
+      "p97_ms": 5574.051999999996,
+      "en_cola": 13,
+      "fraccion_cola": 0.0546218487394958,
+      "mediana_cola_ms": 8393.8,
+      "mediana_caracteres_cola": 456.0,
+      "mediana_caracteres_resto": 6.0,
+      "archivos_en_cola": {
+        "mama__v0.wav": 5,
+        "mesero__v2.wav": 3,
+        "manzana__v2.wav": 2,
+        "moneda__v2.wav": 2,
+        "agua__v2.wav": 1
+      }
+    },
+    "propuesta": {
+      "validas": 239,
+      "p90_ms": 659.5,
+      "p95_ms": 4072.199999999999,
+      "p97_ms": 8164.7859999999555,
+      "en_cola": 15,
+      "fraccion_cola": 0.06276150627615062,
+      "mediana_cola_ms": 8586.9,
+      "mediana_caracteres_cola": 668.0,
+      "mediana_caracteres_resto": 6.0,
+      "archivos_en_cola": {
+        "mama__v0.wav": 5,
+        "agua__v2.wav": 3,
+        "mesero__v2.wav": 2,
+        "abajo__v2.wav": 2,
+        "moneda__v2.wav": 1,
+        "manzana__v2.wav": 1,
+        "mal__v1.wav": 1
+      }
+    },
+    "contraste": {
+      "fisher_fraccion_cola_p": 0.8459797592923094,
+      "mann_whitney_duracion_cola_p": 0.5492732687760808,
+      "archivos_en_cola_comunes": [
+        "agua__v2.wav",
+        "mama__v0.wav",
+        "manzana__v2.wav",
+        "mesero__v2.wav",
+        "moneda__v2.wav"
+      ],
+      "lectura": "La cola son bucles de alucinación del mismo código de reconocimiento (transcripciones largas y repetitivas), con frecuencia y duración sin diferencia detectable entre sistemas y en gran parte en los mismos archivos. Como su frecuencia ronda el 5 %, el p95 cae en el borde de la cola y salta entre el cuerpo y la cola con una o dos sesiones; el p90, fuera de ella, refleja el mismo desplazamiento que la mediana."
+    }
+  },
+  "replicacion_por_expresion": {
+    "archivos": 47,
+    "expresiones": 20,
+    "efecto_mediana_ms": 66.0,
+    "ic95_por_archivo_ms": [
+      59.19999999999999,
+      77.99999999999994
+    ],
+    "ic95_por_expresion_ms": [
+      59.299999999999955,
+      79.0
+    ],
+    "ic90_por_expresion_ms": [
+      59.599999999999966,
+      77.10000000000002
+    ]
+  },
+  "reconocimiento_por_expresion": {
+    "faster-whisper base": {
+      "n": 60,
+      "coincidencia": 0.6,
+      "ic95_wilson": [
+        0.47366053393698454,
+        0.7143050954561698
+      ],
+      "ic95_por_expresion": [
+        0.4666666666666667,
+        0.7166666666666667
+      ],
+      "p95_software_ms": 584.2,
+      "p95_ic95_por_audio": [
+        544.0999999999999,
+        634.6499999999999
+      ],
+      "p95_ic95_por_expresion": [
+        548.8499999999999,
+        634.6499999999999
+      ]
+    },
+    "faster-whisper small": {
+      "n": 60,
+      "coincidencia": 0.6333333333333333,
+      "ic95_wilson": [
+        0.506830005299727,
+        0.7437908338911456
+      ],
+      "ic95_por_expresion": [
+        0.48333333333333334,
+        0.7666666666666667
+      ],
+      "p95_software_ms": 1579.9499999999998,
+      "p95_ic95_por_audio": [
+        806.1499999999999,
+        1636.0499999999997
+      ],
+      "p95_ic95_por_expresion": [
+        803.0,
+        1636.0499999999997
+      ]
+    },
+    "openai-whisper base": {
+      "n": 60,
+      "coincidencia": 0.4666666666666667,
+      "ic95_wilson": [
+        0.3462790595365474,
+        0.5910657306657343
+      ],
+      "ic95_por_expresion": [
+        0.3333333333333333,
+        0.6
+      ],
+      "p95_software_ms": 3592.6999999999925,
+      "p95_ic95_por_audio": [
+        2876.0,
+        7269.749999999977
+      ],
+      "p95_ic95_por_expresion": [
+        2866.7999999999997,
+        7269.749999999977
+      ]
+    }
+  }
+}

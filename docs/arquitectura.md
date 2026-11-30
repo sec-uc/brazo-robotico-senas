@@ -91,7 +91,7 @@ Cada evento arrastra una traza acumulada con siete marcas de tiempo (`captured`,
 
 - **Contratos primero.** Los esquemas Pydantic de [`libs/rsp_common`](../libs/rsp_common) son el contrato; un cambio incompatible exige un asunto versionado.
 - **Colas de trabajo.** Las etapas consumen con un grupo de cola; añadir réplicas del reconocimiento no requiere cambiar código ([ADR-009](adr/ADR-009-consumo-concurrente.md)).
-- **Salud y métricas uniformes.** Todo servicio expone `/health` y `/metrics` a través del servicio base común.
+- **Salud y métricas uniformes.** Todo servicio expone `/health` (el proceso vive), `/ready` (listo para trabajar: 503 si falta el bus; lo usan los healthchecks) y `/metrics` a través del servicio base común.
 - **Seguridad en el borde.** Solo la pasarela es alcanzable desde la red; JWT con roles ([ADR-006](adr/ADR-006-seguridad-en-el-borde.md), [ADR-011](adr/ADR-011-autorizacion-por-rol.md)).
 - **Degradación controlada.** Si el reconocimiento cae, el modo texto sigue operativo y el audio recibido se conserva durante 30 s.
 - **Proveedores como estrategia.** Reconocimiento, traducción y *driver* del actuador se eligen por configuración ([ADR-007](adr/ADR-007-proveedores-como-estrategia.md)).

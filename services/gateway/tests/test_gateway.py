@@ -10,11 +10,12 @@ from fastapi.testclient import TestClient
 from rsp_common.auth import require_user
 from rsp_testkit import make_token
 
-PUBLIC = {"/auth/token", "/health", "/metrics", "/v1/system/health"}
+PUBLIC = {"/auth/token", "/health", "/ready", "/metrics", "/v1/system/health"}
 
 
 @pytest.fixture
-def gw(monkeypatch, auth_env, fake_bus):
+def gw(monkeypatch, tmp_path, auth_env, fake_bus):
+    monkeypatch.setenv("GATEWAY_DB_PATH", str(tmp_path / "sessions.db"))
     import app.main as m
     m.svc.bus = fake_bus
     calls = []
@@ -242,3 +243,22 @@ def test_telemetry_proxy_guards_sessions(gw):
     assert c.get("/v1/telemetry/summary", headers=op).status_code == 200
     admin = {"Authorization": f"Bearer {make_token('root', roles=('admin',))}"}
     assert c.get("/v1/telemetry/sessions", headers=admin).status_code == 200
+
+
+def test_session_owner_survives_restart_and_expires(gw, tmp_path):
+    """F02: la propiedad vive en la base de la pasarela, no en la memoria del proceso; caduca por TTL."""
+    m, _, _ = gw
+    path = str(tmp_path / "o.db")
+    m._Owners(path, ttl_s=60, max_active=10)["s"] = "ana"
+    assert m._Owners(path, ttl_s=60, max_active=10).get("s") == "ana"  # otra instancia, misma base
+    assert m._Owners(path, ttl_s=-1, max_active=10).get("s") is None  # vencida
+
+
+def test_slow_sse_client_gets_overflow_instead_of_unbounded_queue(gw, monkeypatch):
+    """F07: la cola SSE tiene tope; al llenarse se avisa y se cierra el canal."""
+    m, _, _ = gw
+    q = asyncio.Queue(maxsize=2)
+    monkeypatch.setitem(m._subscribers, "s1", [q])
+    for i in range(5):
+        asyncio.run(m._fanout("nlp.gloss", {"session_id": "s1", "i": i}))
+    assert q.qsize() <= 2 and q.get_nowait()["subject"] == m.OVERFLOW

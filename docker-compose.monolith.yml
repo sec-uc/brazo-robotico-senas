@@ -1,0 +1,102 @@
+# Monolito modular de la ADR-001, para la comparación de QA-01 y QA-06 (revisión del tutor, 2.3).
+# Mismos módulos, contratos y configuración que docker-compose.yml; cambia solo el despliegue:
+# un proceso con todos los módulos y una base de datos, y el reconocimiento en un proceso aparte.
+#   COMPOSE_FILE=docker-compose.monolith.yml COMPOSE_PROJECT_NAME=rspmono docker compose up -d --build
+# Con el reconocimiento nativo (QA-01 con el código de la arquitectura actual):
+#   COMPOSE_FILE=docker-compose.monolith.yml:docker-compose.native.yml ... y STT_URL=http://host.docker.internal:8095
+x-common: &common
+  restart: unless-stopped
+  init: true
+  networks: [rsp]
+
+services:
+  nats:
+    image: nats:2.10-alpine
+    command: ["-js", "-m", "8222", "--auth", "${BUS_TOKEN:?defina BUS_TOKEN en .env}"]
+    networks: [rsp]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8222/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  monolith:
+    <<: *common
+    build: { context: ., dockerfile: monolith/Dockerfile }
+    ports: ["${GATEWAY_PORT:-8080}:8000"]
+    environment:
+      MONOLITH_STT: ${MONOLITH_STT:-remote}
+      NATS_URL: nats://nats:4222
+      BUS_TOKEN: ${BUS_TOKEN:?defina BUS_TOKEN en .env}
+      BUS_DURABLE_SUBJECTS: ${BUS_DURABLE_SUBJECTS:-voice.audio.chunk}
+      BUS_DURABLE_MAX_AGE_S: ${BUS_DURABLE_MAX_AGE_S:-30}
+      BUS_MAX_INFLIGHT: ${BUS_MAX_INFLIGHT:-64}
+      AUTH_ENABLED: ${AUTH_ENABLED:-true}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      AUTH_SECRET: ${AUTH_SECRET:?defina AUTH_SECRET en .env (32 bytes o más)}
+      AUTH_USERS: ${AUTH_USERS:?defina AUTH_USERS en .env (ver .env.example)}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      STT_URL: ${STT_URL:-http://stt:8000}
+      STT_PROVIDER: ${STT_PROVIDER:-echo}   # solo con MONOLITH_STT=local
+      # una base para todo el monolito (sin choques de nombres de tablas)
+      AUTH_DATABASE_URL: postgresql://rsp@mono-db:5432/rsp
+      NLP_DATABASE_URL: postgresql://rsp@mono-db:5432/rsp
+      SIGNS_DATABASE_URL: postgresql://rsp@mono-db:5432/rsp
+      ACTUATOR_DATABASE_URL: postgresql://rsp@mono-db:5432/rsp
+      TELEMETRY_DATABASE_URL: postgresql://rsp@mono-db:5432/rsp
+      PGPASSWORD: ${MONO_DB_PASSWORD:-dev-mono-db}
+      TRANSLATION_PROVIDER: ${TRANSLATION_PROVIDER:-dictionary}
+      KICHWA_DICTIONARY_PATH: /data/kichwa_dictionary.json
+      SIGNS_SEED_PATH: /data/signs_seed.json
+      ACTUATOR_DRIVER: ${ACTUATOR_DRIVER:-simulator}
+      INTER_COMMAND_MS: ${INTER_COMMAND_MS:-150}
+      SIM_INTER_COMMAND_MS: ${SIM_INTER_COMMAND_MS:-150}
+      GATEWAY_DB_PATH: /var/lib/rsp/sessions.db
+    volumes:
+      - ./data:/data:ro
+      - mono-state:/var/lib/rsp
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks: [rsp, mono-data]
+    depends_on:
+      nats: { condition: service_healthy }
+      mono-db: { condition: service_healthy }
+
+  mono-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_DB: rsp, POSTGRES_USER: rsp, POSTGRES_PASSWORD: "${MONO_DB_PASSWORD:-dev-mono-db}", POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8" }
+    volumes: ["mono-pg:/var/lib/postgresql/data"]
+    networks: [mono-data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  stt:   # el reconocimiento, en un proceso aparte (se detiene en QA-06)
+    <<: *common
+    build: { context: ., dockerfile: services/stt/Dockerfile }
+    environment:
+      NATS_URL: nats://nats:4222
+      BUS_TOKEN: ${BUS_TOKEN:?defina BUS_TOKEN en .env}
+      BUS_DURABLE_SUBJECTS: ${BUS_DURABLE_SUBJECTS:-voice.audio.chunk}
+      BUS_DURABLE_MAX_AGE_S: ${BUS_DURABLE_MAX_AGE_S:-30}
+      BUS_MAX_INFLIGHT: ${BUS_MAX_INFLIGHT:-64}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      STT_PROVIDER: ${STT_PROVIDER:-echo}
+      STT_WORKERS: ${STT_WORKERS:-2}
+      WHISPER_MODEL: ${WHISPER_MODEL:-base}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
+    volumes:
+      - model-cache:/home/appuser/.cache
+    depends_on:
+      nats: { condition: service_healthy }
+
+networks:
+  rsp: {}
+  mono-data: { internal: true }
+
+volumes:
+  mono-state: {}
+  mono-pg: {}
+  model-cache: {}
