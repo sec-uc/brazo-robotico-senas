@@ -24,7 +24,7 @@ De los once escenarios del alcance aprobado, siete se cumplieron, dos se cumplie
 | QA-05 | Modificabilidad | *Driver* nuevo del brazo, en simulador: 2 archivos del servicio (+32/−3); límites del hardware en 1 archivo, frente a 3 | Cumple |
 | QA-06 | Disponibilidad | Reinicio del reconocimiento en 1,0 s con 260/260 sesiones; corte de 16 s con texto 52/52. Con el reconocedor real: texto 30/30 y audio 27/30 | Parcial |
 | QA-07 | Escalabilidad | Meta: p95 al menos un 40 % menor con 3 réplicas. No se midió con 3; con 2, sin ganancia (voz: 3,8 frente a 3,6 sesiones/s). Texto: 32 sesiones simultáneas sin fallos, hasta 423 sesiones/s | Exploratorio (fuera del alcance); meta no alcanzada |
-| QA-08 | Observabilidad | Siete marcas en las sesiones con ejecución; cinco en vista previa, por diseño | Parcial |
+| QA-08 | Observabilidad | Siete marcas en las sesiones con ejecución; seis en vista previa (todas salvo `executing`), por diseño | Parcial |
 | QA-09 | Seguridad | 60/60 peticiones sin credencial válida rechazadas (401); 8/8 sin rol (403); 7 servicios internos inaccesibles; 0 claves en clientes | Cumple |
 | QA-10 | Interoperabilidad | Un cliente de línea de comandos usa la plataforma por HTTP y SSE sin cambios en el servidor | Cumple |
 | QA-11 | Mantenibilidad | Módulo más grande: 229 líneas en la plataforma y 398 en el cliente; 0 importaciones entre servicios | Cumple |
