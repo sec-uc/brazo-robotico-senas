@@ -72,12 +72,12 @@ class _Owners:
     sesión firmado.
     """
 
-    def __init__(self, path: str, ttl_s: float, max_active: int) -> None:
+    def __init__(self, path: str, ttl_s: float, max_active: int, max_per_user: int = 100) -> None:
         if path != ":memory:":
             os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         self.db = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
         self.db.execute("CREATE TABLE IF NOT EXISTS owners (sid TEXT PRIMARY KEY, sub TEXT, created REAL)")
-        self.ttl_s, self.max_active = ttl_s, max_active
+        self.ttl_s, self.max_active, self.max_per_user = ttl_s, max_active, max_per_user
 
     def _purge(self) -> None:
         self.db.execute("DELETE FROM owners WHERE created < ?", (time.time() - self.ttl_s,))
@@ -98,6 +98,9 @@ class _Owners:
 
     def __setitem__(self, sid: str, sub: str) -> None:
         self._purge()
+        # tope por usuario antes del global: un operador no puede agotar los cupos de los demás
+        if self.db.execute("SELECT COUNT(*) FROM owners WHERE sub = ?", (sub,)).fetchone()[0] >= self.max_per_user:
+            raise HTTPException(429, "demasiadas sesiones activas para este usuario")
         if self.db.execute("SELECT COUNT(*) FROM owners").fetchone()[0] >= self.max_active:
             raise HTTPException(503, "demasiadas sesiones activas")
         self.db.execute("INSERT OR REPLACE INTO owners VALUES (?, ?, ?)", (sid, sub, time.time()))
@@ -108,7 +111,8 @@ class _Owners:
 
 _owners = _Owners(os.getenv("GATEWAY_DB_PATH", "/data/sessions.db"),
                   ttl_s=float(os.getenv("SESSION_TTL_S", str(24 * 3600))),
-                  max_active=int(os.getenv("MAX_ACTIVE_SESSIONS", "10000")))
+                  max_active=int(os.getenv("MAX_ACTIVE_SESSIONS", "10000")),
+                  max_per_user=int(os.getenv("MAX_SESSIONS_PER_USER", "100")))
 _SEGMENT = re.compile(r"[A-Za-z0-9_.-]+")
 
 

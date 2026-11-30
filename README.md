@@ -3,7 +3,7 @@
 [![Licencia: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-2d3142)](LICENSE)
 [![Datos: CC BY 4.0](https://img.shields.io/badge/datos-CC%20BY%204.0-4f5d75)](LICENSE-DATA.md)
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-4f5d75)
-![Pruebas: 206](https://img.shields.io/badge/pruebas-206-bf4520)
+![Pruebas: 207](https://img.shields.io/badge/pruebas-206-bf4520)
 
 Plataforma de software que convierte voz o texto en español en una secuencia de señas y la envía a un brazo robótico de 15 servomotores. Organiza el sistema en ocho microservicios, uno por capacidad del dominio, comunicados por eventos con contratos explícitos, y mide cada sesión de extremo a extremo con una traza de tiempos embebida en los eventos.
 

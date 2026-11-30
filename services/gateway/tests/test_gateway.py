@@ -254,6 +254,20 @@ def test_session_owner_survives_restart_and_expires(gw, tmp_path):
     assert m._Owners(path, ttl_s=-1, max_active=10).get("s") is None  # vencida
 
 
+def test_one_user_cannot_exhaust_everyone_elses_sessions(gw, tmp_path):
+    """Tope por usuario (429) antes del global (503)."""
+    m, _, _ = gw
+    o = m._Owners(str(tmp_path / "q.db"), ttl_s=60, max_active=3, max_per_user=2)
+    o["a1"] = o["a2"] = "ana"
+    with pytest.raises(m.HTTPException) as e:
+        o["a3"] = "ana"
+    assert e.value.status_code == 429
+    o["b1"] = "beto"  # beto conserva su cupo
+    with pytest.raises(m.HTTPException) as e:
+        o["b2"] = "beto"
+    assert e.value.status_code == 503
+
+
 def test_slow_sse_client_gets_overflow_instead_of_unbounded_queue(gw, monkeypatch):
     """F07: la cola SSE tiene tope; al llenarse se avisa y se cierra el canal."""
     m, _, _ = gw

@@ -47,6 +47,7 @@ Toda la configuración se lee de `.env` (plantilla en [`.env.example`](../.env.e
 | `LOG_LEVEL` | no | `INFO` | Con `DEBUG`, el reconocimiento y el servicio lingüístico registran también el texto dicho |
 | `SESSION_TTL_S` | no | `86400` | Vigencia de una sesión en la pasarela (su dueño se guarda en el volumen `gateway-data`) |
 | `MAX_ACTIVE_SESSIONS` | no | `10000` | Sesiones activas como máximo; por encima, la pasarela responde 503 |
+| `MAX_SESSIONS_PER_USER` | no | `100` | Sesiones activas por usuario; por encima, 429, para que nadie agote los cupos de los demás |
 | `SSE_QUEUE_MAX` | no | `256` | Eventos pendientes por cliente SSE; si se llena, recibe `gateway.overflow` y se cierra el canal |
 | `MAX_QUEUED_PLANS` | no | `32` | Planes en espera del brazo; con la cola llena, el plan termina en `failed` |
 | `BUS_MAX_DELIVER` | no | `3` | Intentos de un mensaje durable que falla antes de descartarlo con un registro de error |
@@ -144,7 +145,7 @@ El tablero muestra la latencia de extremo a extremo y por etapa, los eventos pro
 ## 10. Pruebas
 
 ```bash
-python -m pytest -q        # 206 pruebas unitarias; no requieren red, bus ni contenedores
+python -m pytest -q        # 207 pruebas unitarias; no requieren red, bus ni contenedores
 ```
 
 ## 11. Solución de problemas
