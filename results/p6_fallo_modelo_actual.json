@@ -1,0 +1,84 @@
+[
+ {
+  "condicion": "modelo_caido",
+  "GET /": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Bienvenido a la API de Traducción Kichwa-Español\",\"data\":{\"version\":\"1.0.0\",\"description\":\"API para procesar audio en Kichwa y traduc"
+  },
+  "GET /health": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Sistema funcional con 2 advertencias\",\"data\":{\"server\":\"✅ Funcionando\",\"timestamp\":\"2026-11-30T08:21:13.328657\",\"pytorch\":\"✅ 2.15.0\","
+  },
+  "POST /audio/upload": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Archivo subido exitosamente\",\"data\":{\"file_id\":\"a9e841c4-2a38-4311-bfca-a16d467bd2f3\",\"filename\":\"hola.wav\",\"file_size\":17024,\"file_p"
+  },
+  "GET /audio/list": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Encontrados 3 archivos\",\"data\":[{\"file_id\":\"a9e841c4-2a38-4311-bfca-a16d467bd2f3\",\"filename\":\"hola_spanish.wav\",\"file_size\":17024,\"up"
+  },
+  "GET /audio/{id}": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Información del archivo\",\"data\":{\"file_id\":\"a9e841c4-2a38-4311-bfca-a16d467bd2f3\",\"filename\":\"hola_spanish.wav\",\"file_size\":17024,\"fi"
+  },
+  "POST /process/es/{id}": {
+   "http": 500,
+   "detalle": "Internal Server Error"
+  },
+  "POST /process/{id}": {
+   "http": 500,
+   "detalle": "Internal Server Error"
+  },
+  "GET /dictionary/levels": {
+   "http": 500,
+   "detalle": "Internal Server Error"
+  },
+  "GET /stats": {
+   "http": 500,
+   "detalle": "Internal Server Error"
+  }
+ },
+ {
+  "condicion": "normal",
+  "GET /": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Bienvenido a la API de Traducción Kichwa-Español\",\"data\":{\"version\":\"1.0.0\",\"description\":\"API para procesar audio en Kichwa y traduc"
+  },
+  "GET /health": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Sistema funcional con 2 advertencias\",\"data\":{\"server\":\"✅ Funcionando\",\"timestamp\":\"2026-11-30T08:21:19.116563\",\"pytorch\":\"✅ 2.15.0\","
+  },
+  "POST /audio/upload": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Archivo subido exitosamente\",\"data\":{\"file_id\":\"c8a7d244-79c8-4574-805a-1779d788b26a\",\"filename\":\"hola.wav\",\"file_size\":17024,\"file_p"
+  },
+  "GET /audio/list": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Encontrados 4 archivos\",\"data\":[{\"file_id\":\"c8a7d244-79c8-4574-805a-1779d788b26a\",\"filename\":\"hola_spanish.wav\",\"file_size\":17024,\"up"
+  },
+  "GET /audio/{id}": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Información del archivo\",\"data\":{\"file_id\":\"c8a7d244-79c8-4574-805a-1779d788b26a\",\"filename\":\"hola_spanish.wav\",\"file_size\":17024,\"fi"
+  },
+  "POST /process/es/{id}": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Transcripción en español iniciada\",\"data\":{\"process_id\":\"es_9732bb02-4634-4be6-8e9c-3c4b6c3002c8\",\"status\":\"pending\",\"result\":null,\"p"
+  },
+  "POST /process/{id}": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Procesamiento de Kichwa iniciado\",\"data\":{\"process_id\":\"c27b7e1b-c4c5-432d-938c-0b3988cec3cc\",\"status\":\"pending\",\"result\":null,\"progr"
+  },
+  "GET /dictionary/levels": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Niveles de diccionario disponibles\",\"data\":{\"available_levels\":[{\"level\":\"basic\",\"name\":\"Básico - Palabras Prioritarias\",\"description"
+  },
+  "GET /stats": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Estadísticas del sistema\",\"data\":{\"uploaded_files\":5,\"processed_files\":5,\"total_processes\":2,\"completed_processes\":2,\"success_rate\":1"
+  },
+  "GET /results/{id}": {
+   "http": 200,
+   "detalle": "{\"success\":true,\"message\":\"Resultados del procesamiento\",\"data\":{\"process_id\":\"es_9732bb02-4634-4be6-8e9c-3c4b6c3002c8\",\"file_id\":\"es\",\"audio_file\":\"/private/va"
+  }
+ }
+]
