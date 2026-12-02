@@ -122,7 +122,8 @@ def main() -> None:
         write(f"disponibilidad_{label}.csv", ["t", "y", "clase"],
               [[float(r["t"]), (1 if r["kind"] == "text" else 0) + (0.12 if r["ok"] == "True" else -0.12),
                 f"{r['kind']}{'ok' if r['ok'] == 'True' else 'fallo'}"] for r in rows(f"qa06_availability_{src}.csv")])
-        write(f"disponibilidad_{label}_corte.csv", ["inicio", "fin"], [[s["stt_down_detected_s"], s["stt_healthy_again_s"]]])
+        write(f"disponibilidad_{label}_corte.csv", ["fallo", "inicio", "fin"],
+              [[s["t_fail_s"], s["stt_down_detected_s"], s["stt_healthy_again_s"]]])
         summary[f"qa06_{label}"] = s
     summary["qa06_fallo_proceso_antes"] = js("qa06_availability_antes.json")["summary"]
     summary["qa06_fallo_proceso_despues"] = js("qa06_availability_final_crash.json")["summary"]
@@ -228,11 +229,11 @@ def main() -> None:
             ["texto_lotes", len(rows("bench_text_batch.csv")),
              sum(r["status"] == "done" and all(r[m] != "" for m in marks) for r in rows("bench_text_batch.csv")), 7]]
     for lab in ("whisper_base", "whisper_small", "whisper_openai"):
-        rs = rows(f"qa01_asr_{lab}.csv")  # vista previa: sin executing ni done de ejecución → 5 marcas
-        qa08.append([f"voz_{lab}", len(rs), sum(all(r[k] != "" for k in ("stt_ms", "nlp_ms", "plan_ms", "accept_ms")) for r in rs), 5])
+        rs = rows(f"qa01_asr_{lab}.csv")  # vista previa: accepted y done sin executing → 6 marcas; el CSV guarda los intervalos hasta accepted
+        qa08.append([f"voz_{lab}", len(rs), sum(all(r[k] != "" for k in ("stt_ms", "nlp_ms", "plan_ms", "accept_ms")) for r in rs), 6])
     for lab in ("text", "voice_r1", "voice_r2"):  # solo la propuesta; load_echo y load_voice_antes son el estado «antes»
         rs = [r for r in rows(f"load_{lab}.csv") if r["status"] != "batch"]
-        qa08.append([f"carga_{lab}", len(rs), sum(r["software_ms"] not in ("", "None") for r in rs), 5])
+        qa08.append([f"carga_{lab}", len(rs), sum(r["software_ms"] not in ("", "None") for r in rs), 6])
     write("qa08.csv", ["benchmark", "sesiones", "con_todas_las_marcas", "marcas"], qa08)
     summary["qa08_negativos_load_echo"] = sum(r["software_ms"] not in ("", "None") and float(r["software_ms"]) < 0
                                               for r in rows("load_echo.csv"))
